@@ -99,6 +99,11 @@ func read(workspace string, query url.Values) (listed, bool, error) {
 	if answer.Status == 400 {
 		return listed{}, true, nil
 	}
+	// A page the person can't see (one a view was set to, since unshared)
+	// holds no files for them: Leafen says no such page, as to anyone.
+	if answer.Status == 404 && query.Get("page") != "" {
+		return listed{Documents: []file{}, Actors: []actor{}}, false, nil
+	}
 	if answer.Status != 200 {
 		return listed{}, false, fmt.Errorf("Leafen answered %d", answer.Status)
 	}
