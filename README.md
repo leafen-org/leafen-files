@@ -6,6 +6,14 @@ to its page; tag files, narrow and group them by tag, kind or page, and put a
 view of them on any page. Everyone sees only the files they can see: the app
 reads them from Leafen as the person looking, each time.
 
+![Every file of a workspace, each with its page and tags](screenshots/desktop-1.png)
+
+| On a phone | Pictures in a grid |
+|---|---|
+| ![The list of files on a phone](screenshots/mobile-1.png) | ![Images in a grid on a phone](screenshots/mobile-2.png) |
+
+![Files in a grid, grouped by page](screenshots/desktop-2.png)
+
 ## Install
 
 Only a server's administrator installs an app. In Leafen, go to Server admin ›
