@@ -24,7 +24,8 @@ changes no page and reaches nothing outside Leafen.
 - **The app's page** lists the files of a workspace you can see, newest first:
   find them by name, narrow them to documents, images, videos, audio or other
   files, to a tag or to a page, group them by tag, kind or page, and see them as
-  a list or a grid. A file's page opens from its line.
+  a list or a grid. A file's page opens from its line. Pictures show as small
+  previews, and a film as its still where its page has one.
 - **Tags**: press + on a file to tag it, × to take a tag off. Tags are the
   workspace's: anyone who can see a file sees and changes its tags, and nobody
   sees a tag on a file they can't see.
@@ -47,6 +48,8 @@ person (`GET /api/leafen/v1/workspaces/{id}/documents`), a hundred at a time,
 narrowed by kind, page or the files of a tag. The app keeps tags alone, by
 the file's block, in its own data (`data/1.sql`) — never a file's or a page's
 name — so what it shows always comes from what the person can see now. The
-screen (`ui/app.js`) is the app's page and, in a page, its block.
+screen (`ui/app.js`) is the app's page and, in a page, its block; it shows a
+picture's 512-pixel copy through the SDK's `fileURL`, which Leafen reads as
+the person looking, the way they would download it.
 
 Licensed under the Apache License 2.0 (`LICENSE`, `NOTICE`).

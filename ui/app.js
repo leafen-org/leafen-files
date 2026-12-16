@@ -2,7 +2,7 @@
 // pages, with its page and tags — on the app's own page, and as a block in
 // any page, whose settings (kind, tag, this page, grouping, look) the page
 // keeps for everyone who sees it; each sees their own files.
-import { context, on, openPage, resize, run, setProps } from "./leafen.js";
+import { context, fileURL, on, openPage, resize, run, setProps } from "./leafen.js";
 
 const words = {
   en: {
@@ -40,6 +40,8 @@ let only = "";
 let tagList = [];
 let problem = "";
 let reading = false;
+// begun says the list was asked for once: until then it is being read, never "no files".
+let begun = false;
 let editing = false;
 let adding = "";
 
@@ -66,7 +68,8 @@ async function readTags() {
 }
 
 async function read(fresh) {
-  if (!view.workspace || reading) return;
+  begun = true;
+  if (!view.workspace || reading) { draw(); return; }
   reading = true;
   if (fresh) { files = []; cursor = ""; problem = ""; }
   draw();
@@ -135,10 +138,44 @@ function where(file) {
     el("a", { textContent: file.pageTitle || "—", onclick: () => openPage(file.pageId) }));
 }
 
+// pictures are the addresses of the previews read, by file; null for a
+// file with none to show (a kind of picture the pages make no copy of, a
+// film with no still yet, a read refused).
+const pictures = new Map();
+// waiting are the glyphs whose preview is read once they come into view.
+const waiting = new IntersectionObserver((seen) => {
+  for (const each of seen) if (each.isIntersecting) { waiting.unobserve(each.target); each.target.reveal(); }
+}, { rootMargin: "200px" });
+
+/**
+ * A file's glyph, or its picture: an image's 512-pixel copy, a film's still,
+ * read as the person once the glyph comes into view.
+ */
+function glyph(file, kind) {
+  const mark = el("span", { className: `glyph ${kind}`, textContent: glyphText[kind] });
+  if ((kind !== "image" && kind !== "video") || !file.fileId || pictures.get(file.fileId) === null) return mark;
+  const show = (address) => {
+    const picture = el("img", { alt: "", src: address, onerror: () => {
+      pictures.set(file.fileId, null);
+      mark.classList.remove("shown");
+      mark.textContent = glyphText[kind];
+    } });
+    mark.classList.add("shown");
+    mark.replaceChildren(picture);
+  };
+  if (pictures.has(file.fileId)) show(pictures.get(file.fileId));
+  else {
+    mark.reveal = () => fileURL(file.fileId, kind === "image" ? { width: 512 } : { poster: true })
+      .then((address) => { pictures.set(file.fileId, address); if (mark.isConnected) show(address); }, () => pictures.set(file.fileId, null));
+    waiting.observe(mark);
+  }
+  return mark;
+}
+
 function row(file) {
   const kind = kindOf(file);
   return el("div", { className: "file" },
-    el("span", { className: `glyph ${kind}`, textContent: glyphText[kind] }),
+    glyph(file, kind),
     el("span", {}, el("div", { className: "name", textContent: file.name, title: file.name }), where(file)),
     tagsOf(file));
 }
@@ -146,7 +183,7 @@ function row(file) {
 function tile(file) {
   const kind = kindOf(file);
   return el("div", { className: "tile" },
-    el("span", { className: `glyph ${kind}`, textContent: glyphText[kind] }),
+    glyph(file, kind),
     el("div", { className: "name", textContent: file.name, title: file.name }), where(file), tagsOf(file));
 }
 
@@ -196,7 +233,7 @@ function draw() {
   body.push(el("datalist", { id: "known-tags" }, tagList.map((each) => el("option", { value: each.tag }))));
   if (only) body.push(el("p", { className: "note", textContent: say.onlyDocuments }));
   if (problem) body.push(el("p", { className: "error", textContent: problem }));
-  if (!files.length) body.push(el("p", { className: "note", textContent: reading ? say.loading : say.empty }));
+  if (!files.length) body.push(el("p", { className: "note", textContent: reading || !begun ? say.loading : say.empty }));
   else {
     body.push(el("p", { className: "note", textContent: say.files(files.length) + (cursor ? "+" : "") }));
     for (const [name, members] of groups()) {

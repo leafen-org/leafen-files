@@ -17,7 +17,7 @@
     "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556"
   },
   "license": "Apache-2.0",
-  "icon": "ui/icon.svg",
+  "icon": "ui/icon.png",
   "screen": "ui/index.html",
   "worker": "workers/main.wasm",
   "devices": [

@@ -39,6 +39,31 @@ export const resize = (height) => send({ leafen: "resize", height });
 /** Opens the app's own page, from a block or a panel. */
 export const openApp = () => send({ leafen: "navigate" });
 
+/**
+ * An address the screen shows one of its person's files by (an <img>'s or
+ * <video>'s src): the file's bytes, read as the app acting as them — a file
+ * in the pages they can read and may download, where they let the app use
+ * the pages. { width } reads a JPEG's or PNG's smaller copy, 512, 1024 or
+ * 2048 pixels wide, the least that is as wide; { poster: true } a film's
+ * still. The same file at the same width is read once while the screen is
+ * open; a refusal is an error with Leafen's words and its code.
+ */
+export function fileURL(fileId, { width, poster } = {}) {
+  const wide = typeof width === "number" && width > 0 ? [512, 1024, 2048].find((each) => each >= width) ?? 2048 : undefined;
+  const key = `${fileId}@${wide ?? ""}${poster ? "@poster" : ""}`;
+  if (!files.has(key)) {
+    const read = ask({ leafen: "file", file: fileId, width: wide, poster: poster === true }).then((result) => {
+      if (!result.ok) throw Object.assign(new Error(result.message), { code: result.error, status: result.status });
+      return URL.createObjectURL(result.blob);
+    });
+    // A refused read is asked again next time: what the person may read changes.
+    read.catch(() => files.delete(key));
+    files.set(key, read);
+  }
+  return files.get(key);
+}
+const files = new Map();
+
 /** Has the person's browser keep a text file, right after they pressed for it. */
 export const save = (name, text) => send({ leafen: "save", name, text });
 
