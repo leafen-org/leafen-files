@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "id": "app.leafen.files",
+  "slug": "files",
+  "version": "1.0.0",
+  "name": {
+    "en": "File Collection",
+    "ko": "파일 모음"
+  },
+  "description": {
+    "en": "Every file you put in pages, images too, in one place: tag them, and put a view of them on any page.",
+    "ko": "페이지에 넣은 모든 파일을 이미지까지 한곳에 — 태그를 붙이고, 그 보기를 아무 페이지에나 넣습니다."
+  },
+  "developer": {
+    "name": "Leafen",
+    "url": "https://leafen.org",
+    "keyFingerprint": "4eb1bf49a024360557ce198805d3eeaffa43452a4e0b35f0eed559b17a0f8556"
+  },
+  "license": "Apache-2.0",
+  "icon": "ui/icon.svg",
+  "screen": "ui/index.html",
+  "worker": "workers/main.wasm",
+  "devices": [
+    "desktop",
+    "mobile"
+  ],
+  "uses": {
+    "pages": "read"
+  },
+  "why": {
+    "pages": {
+      "en": "Lists the files in the pages you can see, each with its page, so you can find and tag them. It changes no page.",
+      "ko": "볼 수 있는 페이지의 파일을 그 페이지와 함께 보여 주어 찾고 태그를 붙일 수 있게 합니다. 페이지는 바꾸지 않습니다."
+    }
+  },
+  "actions": [
+    "workspaces",
+    "list",
+    "tags",
+    "tag",
+    "untag"
+  ],
+  "reads": [
+    "workspaces",
+    "list",
+    "tags"
+  ],
+  "pages": {
+    "blocks": [
+      {
+        "key": "view",
+        "name": {
+          "en": "Files view",
+          "ko": "파일 보기"
+        },
+        "entry": "ui/block.html",
+        "defaultHeight": 360
+      }
+    ],
+    "slashItems": [
+      {
+        "key": "view",
+        "name": {
+          "en": "Files view",
+          "ko": "파일 보기"
+        },
+        "keywords": [
+          "files",
+          "images",
+          "attachments",
+          "파일",
+          "이미지",
+          "첨부"
+        ],
+        "block": "view"
+      }
+    ]
+  },
+  "agent": {
+    "about": "The files in the pages of a workspace that the person can see, images too, each with its page and the tags people put on it.",
+    "actions": [
+      {
+        "action": "list",
+        "about": "Files in a workspace the person can see, newest first: name, kind, size, its page and tags. workspace is one of the workspaces the app reaches; tag, kind (document, image, video, audio, other) and page narrow it; cursor reads on.",
+        "name": {
+          "en": "List files",
+          "ko": "파일 보기"
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "workspace": {
+              "type": "string"
+            },
+            "tag": {
+              "type": "string"
+            },
+            "page": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "document",
+                "image",
+                "video",
+                "audio",
+                "other"
+              ]
+            },
+            "q": {
+              "type": "string"
+            },
+            "cursor": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "workspace"
+          ]
+        }
+      }
+    ]
+  },
+  "changes": {
+    "en": "The first version.",
+    "ko": "첫 버전입니다."
+  }
+}

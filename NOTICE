@@ -1,0 +1,8 @@
+File Collection
+Copyright 2026 Leafen contributors
+
+File Collection is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+worker/host.go and ui/leafen.js are copies of Leafen's app platform SDK
+(https://github.com/leafen-org/leafen, sdk/platform), Copyright 2026 Leafen
+contributors, also licensed under the Apache License, Version 2.0.

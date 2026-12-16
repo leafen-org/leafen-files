@@ -1,0 +1,52 @@
+# File Collection
+
+Every file you put in [Leafen](https://github.com/leafen-org/leafen)'s pages,
+images too, in one place — as an app on Leafen's app platform. Each file links
+to its page; tag files, narrow and group them by tag, kind or page, and put a
+view of them on any page. Everyone sees only the files they can see: the app
+reads them from Leafen as the person looking, each time.
+
+## Install
+
+Only a server's administrator installs an app. In Leafen, go to Server admin ›
+Apps › Add app, then ⋯ and either:
+
+- **Install from GitHub** — give `leafen-org/leafen-files`; Leafen reads the
+  newest release, shows what the app asks for, and installs it when you say so.
+- **Install from file** — download `files-<version>.zip` from this repository's
+  releases, check it against the release's `SHA256SUMS`, and choose the file.
+
+Each person allows it to read their pages the first time they open it; it
+changes no page and reaches nothing outside Leafen.
+
+## Using it
+
+- **The app's page** lists the files of a workspace you can see, newest first:
+  find them by name, narrow them to documents, images, videos, audio or other
+  files, to a tag or to a page, group them by tag, kind or page, and see them as
+  a list or a grid. A file's page opens from its line.
+- **Tags**: press + on a file to tag it, × to take a tag off. Tags are the
+  workspace's: anyone who can see a file sees and changes its tags, and nobody
+  sees a tag on a file they can't see.
+- **On a page**: type `/Files view` in a page. One who may edit the page sets
+  what the view shows — a kind, a tag, this page's files only, a grouping, list
+  or grid — under ⚙; everyone who opens the page sees it with the files they
+  can see.
+
+## Build
+
+    ./scripts/build.sh          # dist/files-<version>.zip, with Leafen's `leafen` (or LEAFEN=<path>) and Go 1.24+
+
+A release is made from its tag (`./scripts/release.sh v1.0.0`, with `KEY` the
+signing key the manifest names): the package, signed, and its `SHA256SUMS`.
+
+## How it works
+
+The worker (`worker/main.go`) asks Leafen's list of a workspace's files as the
+person (`GET /api/leafen/v1/workspaces/{id}/documents`), a hundred at a time,
+narrowed by kind, page or the files of a tag. The app keeps tags alone, by
+the file's block, in its own data (`data/1.sql`) — never a file's or a page's
+name — so what it shows always comes from what the person can see now. The
+screen (`ui/app.js`) is the app's page and, in a page, its block.
+
+Licensed under the Apache License 2.0 (`LICENSE`, `NOTICE`).

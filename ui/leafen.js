@@ -1,0 +1,168 @@
+// Part of Leafen's app platform SDK (Apache-2.0, sdk/platform/LICENSE in
+// Leafen's source): `leafen app init` writes this file into a new app's ui/.
+// How a screen talks to the page around it (platform-web/src/screen.ts,
+// seat.ts): it runs the app's actions, hears where it is drawn and how its
+// person reads, and asks for what only the page does.
+
+let next = 1;
+const waiting = new Map();
+const listeners = { context: [], props: [], value: [], answered: [] };
+const send = (message) => parent.postMessage(message, "*");
+const ask = (message) => new Promise((done) => { const id = next++; waiting.set(id, done); send({ ...message, id }); });
+
+addEventListener("message", (event) => {
+  if (event.source !== parent || typeof event.data !== "object" || event.data === null) return;
+  const { leafen, id } = event.data;
+  if (leafen === "result") { waiting.get(id)?.(event.data); waiting.delete(id); return; }
+  for (const listener of listeners[leafen] ?? []) listener(event.data);
+});
+
+/** Where the screen is drawn and how its person reads: { place, language, dateFormat, … }. */
+export const context = new Promise((known) => {
+  listeners.context.push(known);
+  send({ leafen: "hello" });
+});
+
+/** Runs an action of the app's; a refusal is an error with the app's own words. */
+export async function run(action, input = null) {
+  const result = await ask({ leafen: "action", action, input });
+  if (!result.ok) throw Object.assign(new Error(result.message), { code: result.error });
+  return result.output;
+}
+
+/** Opens a page of Leafen's the person pressed. */
+export const openPage = (id) => send({ leafen: "open", path: `/p/${encodeURIComponent(id)}` });
+
+/** Makes the block as tall as this. */
+export const resize = (height) => send({ leafen: "resize", height });
+
+/** Opens the app's own page, from a block or a panel. */
+export const openApp = () => send({ leafen: "navigate" });
+
+/** Has the person's browser keep a text file, right after they pressed for it. */
+export const save = (name, text) => send({ leafen: "save", name, text });
+
+/**
+ * Asks the person for one of the credentials the manifest declares, in a
+ * window Leafen draws outside the screen; the app never sees what they type.
+ * Answers whether they gave it.
+ */
+export async function askCredential(key) {
+  const result = await ask({ leafen: "credential", key });
+  return result.ok === true && result.given === true;
+}
+
+/**
+ * Connects the person's account at an outside service — one of the logins
+ * the manifest declares in network.oauth — on the provider's own page, which
+ * opens in place of the app (in a new tab from a page's block); the
+ * provider sends them back to the app. Leafen keeps the token; the app never sees it.
+ */
+export async function connectAccount(key) {
+  const result = await ask({ leafen: "oauth", key });
+  if (!result.ok) throw Object.assign(new Error(result.message), { code: result.error });
+}
+
+/** The app's outside logins and which are connected: [{ key, forApp, connected, since }]. */
+export async function accounts() {
+  const result = await ask({ leafen: "logins" });
+  return result.ok ? result.logins : [];
+}
+
+/**
+ * A ticket to one of the app's rooms (the manifest's realtime), as a page
+ * plugin's: { serverUrl, roomName, ticket, url } — join with y-websocket at
+ * serverUrl, room roomName, params { ticket }.
+ */
+export async function room(name) {
+  const result = await ask({ leafen: "room", room: name });
+  if (!result.ok) throw Object.assign(new Error(result.message), { code: result.error });
+  return result.room;
+}
+
+/**
+ * Joins a room for its messages alone — y-websocket's stateless messages:
+ * { send(text), onMessage(listener), onClose(listener), close() }. A message
+ * sent goes to the app's realtime action, or its room's loop.
+ */
+export async function joinRoom(name) {
+  const ticket = await room(name);
+  const socket = new WebSocket(ticket.url);
+  socket.binaryType = "arraybuffer";
+  const messages = new Set(), closes = new Set(), waiting = [];
+  const encoder = new TextEncoder(), decoder = new TextDecoder();
+  const varUint = (value) => { const bytes = []; while (value > 127) { bytes.push((value & 127) | 128); value >>>= 7; } bytes.push(value); return bytes; };
+  const frame = (text) => { const bytes = encoder.encode(text); return new Uint8Array([...varUint(5), ...varUint(bytes.length), ...bytes]); };
+  socket.onmessage = (event) => {
+    if (!(event.data instanceof ArrayBuffer)) return;
+    const bytes = new Uint8Array(event.data);
+    if (bytes[0] !== 5) return;
+    let index = 1, length = 0, shift = 0;
+    for (;;) {
+      // A frame cut short, or a length past 4 bytes, is no message.
+      if (index >= bytes.length || shift > 21) return;
+      const byte = bytes[index++];
+      length |= (byte & 127) << shift;
+      if (byte < 128) break;
+      shift += 7;
+    }
+    const text = decoder.decode(bytes.slice(index, index + length));
+    for (const listener of messages) listener(text);
+  };
+  socket.onclose = () => { for (const listener of closes) listener(); };
+  return new Promise((resolve, reject) => {
+    socket.onopen = () => {
+      // The room's server opens by asking each socket what it holds of the
+      // room's shared document, and closes a socket that has sent nothing
+      // within thirty seconds; so this one, which only listens until it
+      // sends, answers at once, as every y-websocket client does: a sync
+      // step 2 (types 0 and 1) whose update is empty.
+      socket.send(new Uint8Array([0, 1, 2, 0, 0]));
+      for (const text of waiting.splice(0)) socket.send(frame(text));
+      resolve({
+        send: (text) => { if (socket.readyState === WebSocket.OPEN) socket.send(frame(text)); else waiting.push(text); },
+        onMessage: (listener) => { messages.add(listener); return () => messages.delete(listener); },
+        onClose: (listener) => { closes.add(listener); return () => closes.delete(listener); },
+        close: () => socket.close(),
+      });
+    };
+    socket.onerror = () => reject(new Error("The room couldn't be joined."));
+  });
+}
+
+/**
+ * A link that lets someone with no account into one of the app's rooms for a
+ * while (the manifest's guests; 5–1440 minutes, 60 if not given), once the
+ * administrator lets the app take guests: { id, url, room, expires }. A guest
+ * opens the app's screen told { guest: true, room } and reaches that room alone.
+ */
+export async function guestLink(room, minutes) {
+  const result = await ask({ leafen: "guestLink", room, minutes });
+  if (!result.ok) throw Object.assign(new Error(result.message), { code: result.error });
+  return result.link;
+}
+
+/**
+ * A property editor's new value for its cell (the context's place is
+ * "propertyEditor"), which the page writes as its person; a value the page
+ * refuses is an error with its words.
+ */
+export async function setValue(value) {
+  const result = await ask({ leafen: "setValue", value });
+  if (!result.ok) throw Object.assign(new Error(result.message ?? "The value wasn't written."), { code: result.error });
+}
+
+/**
+ * Keeps a block's settings in the page (a JSON object of at most 8 KB), for
+ * everyone who sees it; a refusal is an error with the page's words.
+ */
+export async function setProps(props) {
+  const result = await ask({ leafen: "blockProps", props });
+  if (!result.ok) throw Object.assign(new Error(result.message ?? "The block's settings weren't kept."), { code: result.error });
+}
+
+/** Says a property editor is done: the page closes its box. */
+export const closeEditor = () => send({ leafen: "closeEditor" });
+
+/** Hears the place change: { context }, the block's settings { props }, or a property editor's cell { value }. */
+export const on = (what, listener) => { listeners[what].push(listener); };
