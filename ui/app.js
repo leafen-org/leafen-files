@@ -243,8 +243,10 @@ function draw() {
   }
   if (cursor) body.push(el("button", { className: "more", textContent: say.more, disabled: reading, onclick: () => read(false) }));
   app.replaceChildren(...body);
-  // The content's own height: the document's is the block's as it stands, which would never shrink.
-  if (blockMode) resize(Math.min(2000, Math.max(120, Math.ceil(app.getBoundingClientRect().height) + 8)));
+  // The content's own height: the document's is the block's as it stands, which would never shrink. While a
+  // read has nothing to show yet, the line saying so tells none: the page keeps the height the block had, and
+  // the lines under it don't move up and down again as the files come.
+  if (blockMode && (files.length || begun && !reading)) resize(Math.min(2000, Math.max(120, Math.ceil(app.getBoundingClientRect().height) + 8)));
 }
 
 async function start() {
