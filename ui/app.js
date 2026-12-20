@@ -13,6 +13,8 @@ const words = {
     addTag: "Add a tag", tagName: "Tag", onPage: "on", thisPage: "This page only", settings: "View settings", save: "Save",
     saved: "Saved", cancel: "Cancel", loading: "Reading your files…", failed: "That didn't work: ",
     onlyDocuments: "This Leafen lists documents alone; images and other files come with its next version.",
+    unallowed: "Let File Collection read your pages first, on its own page: your files then show here.",
+    unallowedHere: "Let File Collection read your pages, and your files show here.",
     removeTag: (tag) => `Take off ${tag}`, files: (count) => `${count} ${count === 1 ? "file" : "files"}`,
   },
   ko: {
@@ -23,6 +25,8 @@ const words = {
     addTag: "태그 붙이기", tagName: "태그", onPage: "위치", thisPage: "이 페이지만", settings: "보기 설정", save: "저장",
     saved: "저장됨", cancel: "취소", loading: "파일을 읽는 중…", failed: "되지 않았습니다: ",
     onlyDocuments: "이 리펜은 문서만 보여 줍니다. 이미지와 그 밖의 파일은 다음 판에서 나옵니다.",
+    unallowed: "먼저 파일 모음 앱의 페이지에서 내 페이지를 읽도록 허용하세요. 그러면 여기에 내 파일이 보입니다.",
+    unallowedHere: "파일 모음 앱이 내 페이지를 읽도록 허용하면 여기에 내 파일이 보입니다.",
     removeTag: (tag) => `${tag} 떼기`, files: (count) => `파일 ${count}개`,
   },
 };
@@ -39,6 +43,8 @@ let cursor = "";
 let only = "";
 let tagList = [];
 let problem = "";
+// unallowed says the person hasn't let the app read their pages: it says so in their language, and lists nothing.
+let unallowed = false;
 let reading = false;
 // begun says the list was asked for once: until then it is being read, never "no files".
 let begun = false;
@@ -69,7 +75,7 @@ async function readTags() {
 
 async function read(fresh) {
   begun = true;
-  if (!view.workspace || reading) { draw(); return; }
+  if (!view.workspace || reading || unallowed) { draw(); return; }
   reading = true;
   if (fresh) { files = []; cursor = ""; problem = ""; }
   draw();
@@ -232,9 +238,12 @@ function draw() {
   }
   body.push(el("datalist", { id: "known-tags" }, tagList.map((each) => el("option", { value: each.tag }))));
   if (only) body.push(el("p", { className: "note", textContent: say.onlyDocuments }));
+  if (unallowed) body.push(el("p", { className: "note", textContent: blockMode ? say.unallowed : say.unallowedHere }));
   if (problem) body.push(el("p", { className: "error", textContent: problem }));
-  if (!files.length) body.push(el("p", { className: "note", textContent: reading || !begun ? say.loading : say.empty }));
-  else {
+  // Refused or not let read, it has no files to say there are none of.
+  if (!files.length) {
+    if (!unallowed && !problem) body.push(el("p", { className: "note", textContent: reading || !begun ? say.loading : say.empty }));
+  } else {
     body.push(el("p", { className: "note", textContent: say.files(files.length) + (cursor ? "+" : "") }));
     for (const [name, members] of groups()) {
       if (name) body.push(el("div", { className: "group", textContent: name }));
@@ -254,12 +263,14 @@ async function start() {
   say = words[place.language] ?? words[(place.language ?? "").split("-")[0]] ?? words.en;
   if (place.theme) document.documentElement.dataset.theme = place.theme;
   draw();
+  // The workspaces it reaches for the person: none until they let it read their pages.
+  try { place.workspaces = (await run("workspaces")).workspaces; } catch (error) { problem = say.failed + error.message; }
+  unallowed = Array.isArray(place.workspaces) && place.workspaces.length === 0;
   if (blockMode) {
     view.workspace = place.workspaceId ?? "";
     Object.assign(view, place.props ?? {});
     on("props", (message) => { Object.assign(view, message.props ?? {}); read(true); });
   } else {
-    try { place.workspaces = (await run("workspaces")).workspaces; } catch (error) { problem = say.failed + error.message; }
     view.workspace = place.workspaces?.[0]?.id ?? "";
   }
   await readTags();
