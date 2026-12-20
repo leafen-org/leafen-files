@@ -23,6 +23,52 @@ export const context = new Promise((known) => {
   send({ leafen: "hello" });
 });
 
+/**
+ * The screen's words in its person's language, from the app's ui/locales/: a
+ * JSON file a language, named by Leafen's language codes (en.json, ko.json,
+ * ja.json, zh-Hans.json, pt-BR.json …), English's the original that stands
+ * in for a word, or a whole language, the app lacks. The page around the
+ * screen reads them, as the frame reaches nothing itself. Answers
+ * say(key, values): the word at key ("title", or "status.waiting" within a
+ * table), its {{name}} places filled from values; with a number count among
+ * them, the form the language takes for it (key_one, key_few, key_other …,
+ * as Intl.PluralRules names them). A key no file has reads as itself.
+ * say.language and say.dir are the language the words are in and its
+ * direction, which the screen's page takes on (<html lang dir>). Given a
+ * language, its words are read rather than the person's.
+ */
+export function words(language) {
+  const key = typeof language === "string" ? language : "";
+  if (!wordsRead.has(key)) {
+    wordsRead.set(key, ask({ leafen: "words", ...(key ? { language: key } : {}) }).then((result) => {
+      const say = sayer(result.ok ? result : {});
+      if (typeof document !== "undefined") Object.assign(document.documentElement, { lang: say.language, dir: say.dir });
+      return say;
+    }));
+  }
+  return wordsRead.get(key);
+}
+const wordsRead = new Map();
+
+function sayer({ language = "en", dir = "ltr", words: own = {}, english = {} }) {
+  const rules = (code) => { try { return new Intl.PluralRules(code); } catch { return new Intl.PluralRules("en"); } };
+  const ownRules = rules(language), englishRules = rules("en");
+  const at = (table, key) => key.split(".").reduce((node, part) => (node !== null && typeof node === "object" ? node[part] : undefined), table);
+  const find = (table, plural, key, values) => {
+    const names = typeof values.count === "number" ? [`${key}_${plural.select(values.count)}`, `${key}_other`, key] : [key];
+    for (const name of names) {
+      const word = at(table, name);
+      if (word !== undefined) return word;
+    }
+    return undefined;
+  };
+  const say = (key, values = {}) => {
+    const word = find(own, ownRules, key, values) ?? find(english, englishRules, key, values) ?? key;
+    return typeof word === "string" ? word.replace(/\{\{\s*([\w.]+)\s*\}\}/gu, (whole, name) => (name in values ? String(values[name]) : whole)) : word;
+  };
+  return Object.assign(say, { language, dir });
+}
+
 /** Runs an action of the app's; a refusal is an error with the app's own words. */
 export async function run(action, input = null) {
   const result = await ask({ leafen: "action", action, input });

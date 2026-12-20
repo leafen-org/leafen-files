@@ -58,6 +58,8 @@ the file's block, in its own data (`data/1.sql`) — never a file's or a page's
 name — so what it shows always comes from what the person can see now. The
 screen (`ui/app.js`) is the app's page and, in a page, its block; it shows a
 picture's 512-pixel copy through the SDK's `fileURL`, which Leafen reads as
-the person looking, the way they would download it.
+the person looking, the way they would download it. Its words are in
+`ui/locales/`, one file for each of the 58 languages Leafen speaks, read
+through the SDK's `words()` in the person's language.
 
 Licensed under the Apache License 2.0 (`LICENSE`, `NOTICE`).
