@@ -32,6 +32,11 @@ const el = (tag, props = {}, ...children) => {
   return node;
 };
 
+// own keeps a piece of text in its own direction — a name, a size, a date — so
+// a Latin name or a number in a right-to-left screen, or the other way round,
+// isn't reordered with the words around it.
+const own = (text) => el("bdi", { textContent: text });
+
 /** A file's kind as the screen groups it. */
 function kindOf(file) {
   if (documentKinds.has(file.kind)) return "document";
@@ -107,7 +112,7 @@ function typing(file) {
 
 function tagsOf(file) {
   return el("span", { className: "tags" },
-    file.tags.map((tag) => el("span", { className: "tag" }, tag,
+    file.tags.map((tag) => el("span", { className: "tag" }, own(tag),
       el("button", { title: say("removeTag", { tag }), ariaLabel: say("removeTag", { tag }), textContent: "×", onclick: () => changeTag(file, tag, false) }))),
     adding === file.blockId
       ? typing(file)
@@ -115,8 +120,8 @@ function tagsOf(file) {
 }
 
 function where(file) {
-  return el("span", { className: "meta" }, `${sized(file.size)} · ${dated(file.updatedAt)} · `,
-    el("a", { textContent: file.pageTitle || "—", onclick: () => openPage(file.pageId) }));
+  return el("span", { className: "meta" }, own(sized(file.size)), " · ", own(dated(file.updatedAt)), " · ",
+    el("a", { onclick: () => openPage(file.pageId) }, own(file.pageTitle || "—")));
 }
 
 // pictures are the addresses of the previews read, by file; null for a
@@ -157,7 +162,7 @@ function row(file) {
   const kind = kindOf(file);
   return el("div", { className: "file" },
     glyph(file, kind),
-    el("span", {}, el("div", { className: "name", textContent: file.name, title: file.name }), where(file)),
+    el("span", {}, el("div", { className: "name", title: file.name }, own(file.name)), where(file)),
     tagsOf(file));
 }
 
@@ -165,7 +170,7 @@ function tile(file) {
   const kind = kindOf(file);
   return el("div", { className: "tile" },
     glyph(file, kind),
-    el("div", { className: "name", textContent: file.name, title: file.name }), where(file), tagsOf(file));
+    el("div", { className: "name", title: file.name }, own(file.name)), where(file), tagsOf(file));
 }
 
 function controls() {
@@ -221,7 +226,7 @@ function draw() {
   } else {
     body.push(el("p", { className: "note", textContent: say("files", { count: files.length }) + (cursor ? "+" : "") }));
     for (const [name, members] of groups()) {
-      if (name) body.push(el("div", { className: "group", textContent: name }));
+      if (name) body.push(el("div", { className: "group" }, own(name)));
       body.push(view.look === "grid" ? el("div", { className: "grid" }, members.map(tile)) : el("div", { className: "files" }, members.map(row)));
     }
   }
