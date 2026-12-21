@@ -14,6 +14,10 @@ button:hover { background: var(--hover); }
 button.on { background: var(--chip); border-color: var(--soft); }
 button.plain { border: 0; padding: 2px 4px; color: var(--soft); }
 input, select { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+/* A list to choose from is as wide as the choice it shows, not its longest one, and that choice takes at
+   most 200px (the 38px more are its padding and arrow), cut short with "…" past that: a long tag chosen
+   or listed never pushes the bar onto another line. */
+select { field-sizing: content; max-width: min(100%, 238px); text-overflow: ellipsis; }
 .bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 6px 0 10px; }
 .bar input[type="search"] { flex: 1 1 160px; min-width: 120px; }
 .note { color: var(--soft); font-size: 13px; margin: 6px 0; }
@@ -26,8 +30,12 @@ input, select { font: inherit; color: inherit; background: transparent; border: 
 .glyph { width: 24px; height: 24px; border-radius: 4px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; }
 .glyph.document { background: #2383e2; } .glyph.image { background: #0f7b6c; } .glyph.video { background: #9065b0; }
 .glyph.audio { background: #d9730d; } .glyph.other { background: #787774; }
-.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.meta { color: var(--soft); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A file's name and its page's title keep their own direction (app.js own), so one too long for its line is
+   cut at its own end, with "…" there — a Latin name in a right-to-left screen shows its start — and stands at
+   the screen's start, as the rest of the line does. */
+.name { display: flex; min-width: 0; overflow: hidden; white-space: nowrap; }
+.meta { display: flex; column-gap: 0.3em; min-width: 0; color: var(--soft); font-size: 12px; overflow: hidden; white-space: nowrap; }
+.name > bdi, .meta > a { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .meta a { color: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); }
 /* A file's first tag and "+n" stay on one line, the tag cut short if it must; all of them wrap under the name. */
 .tags { display: flex; gap: 4px; flex-wrap: nowrap; justify-content: flex-end; align-items: center; min-width: 0; }
@@ -48,4 +56,8 @@ input, select { font: inherit; color: inherit; background: transparent; border: 
   .file { grid-template-columns: 28px minmax(0, 1fr); }
   .file .tags { grid-column: 2; justify-content: flex-start; }
 }
-.tile .meta { white-space: normal; }
+/* In a tile the line wraps, its title too, a word longer than the line broken where it must. */
+.tile .meta { flex-wrap: wrap; white-space: normal; overflow-wrap: break-word; }
+/* Korean breaks between its words, never inside one (a word longer than its line still breaks): the screen's
+   own words in Korean, and a person's Korean text — a page's title, a tag — in a screen of any language. */
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }

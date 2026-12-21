@@ -40,8 +40,33 @@ const el = (tag, props = {}, ...children) => {
 
 // own keeps a piece of text in its own direction — a name, a size, a date — so
 // a Latin name or a number in a right-to-left screen, or the other way round,
-// isn't reordered with the words around it.
-const own = (text) => el("bdi", { textContent: text });
+// isn't reordered with the words around it, and one cut short is cut at its
+// own end (style.css). Text in Hangul is marked Korean, so it breaks between
+// its words and never inside one, in a screen of any language.
+const hangul = /[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7AF\uD7B0-\uD7FF]/;
+const own = (text, tag = "bdi", props = {}) =>
+  el(tag, { ...props, textContent: text, ...(hangul.test(text) ? { lang: "ko" } : {}) });
+
+// The way a piece of text reads, from its first letter as dir="auto" finds it:
+// "rtl" for Hebrew, Arabic and the other scripts written from the right, "ltr"
+// for any other, "" for text with no letter.
+const fromTheRight = /[\u{0590}-\u{08FF}\u{FB1D}-\u{FDFF}\u{FE70}-\u{FEFF}\u{10800}-\u{10FFF}\u{1E800}-\u{1EFFF}]/u;
+const way = (text) => {
+  const letter = String(text).match(/\p{L}/u);
+  return !letter ? "" : fromTheRight.test(letter[0]) ? "rtl" : "ltr";
+};
+
+/**
+ * A list to choose from, laid the way the choice it shows reads. A list draws
+ * its choice in the list's own direction and cuts it short at that end, so a
+ * tag or a workspace's name in Latin letters, cut short in a right-to-left
+ * screen, keeps its start in view this way; pointing at it shows it whole.
+ */
+function choosing(props, chosen, ...options) {
+  const list = el("select", { ...props, title: chosen }, ...options);
+  if (way(chosen)) list.dir = way(chosen);
+  return list;
+}
 
 /** A file's kind as the screen groups it. */
 function kindOf(file) {
@@ -167,8 +192,9 @@ function tagsOf(file) {
 }
 
 function where(file) {
+  // The page's title is the link itself, laid its own way (dir="auto"), so a long one is cut at its own end.
   return el("span", { className: "meta" }, own(sized(file.size)), " · ", own(dated(file.updatedAt)), " · ",
-    el("a", { onclick: () => openPage(file.pageId) }, own(file.pageTitle || "—")));
+    own(file.pageTitle || "—", "a", { dir: "auto", onclick: () => openPage(file.pageId) }));
 }
 
 // pictures are the addresses of the previews read, by file; null for a
@@ -227,7 +253,7 @@ function controls() {
     el("input", { type: "search", placeholder: say("search"), value: view.q,
       onkeydown: (event) => { if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) { view.q = event.target.value.trim(); read(true); } } }),
     kindButtons,
-    el("select", { ariaLabel: say("tagName"), onchange: (event) => { view.tag = event.target.value; read(true); } },
+    choosing({ ariaLabel: say("tagName"), onchange: (event) => { view.tag = event.target.value; read(true); } }, view.tag,
       el("option", { value: "", textContent: say("anyTag") }),
       tagList.map((each) => el("option", { value: each.tag, textContent: `${each.tag} (${each.files})`, selected: view.tag === each.tag }))),
     el("select", { ariaLabel: say("group"), onchange: (event) => { view.group = event.target.value; draw(); } },
@@ -255,9 +281,10 @@ function draw() {
   const body = [];
   if (!blockMode) body.push(el("h1", { textContent: say("title") }), el("p", { className: "lead", textContent: say("lead") }));
   if (!blockMode && place.workspaces?.length > 1) {
-    body.push(el("div", { className: "bar" }, say("workspace"), el("select", { onchange: async (event) => {
+    const chosen = place.workspaces.find((each) => each.id === view.workspace)?.name ?? "";
+    body.push(el("div", { className: "bar" }, say("workspace"), choosing({ onchange: async (event) => {
       view.workspace = event.target.value; await readTags(); read(true);
-    } }, place.workspaces.map((each) => el("option", { value: each.id, textContent: each.name, selected: each.id === view.workspace })))));
+    } }, chosen, place.workspaces.map((each) => el("option", { value: each.id, textContent: each.name, selected: each.id === view.workspace })))));
   }
   if (!blockMode || editing) body.push(controls());
   if (blockMode && place.editable) {
