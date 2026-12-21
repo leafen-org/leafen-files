@@ -29,6 +29,8 @@ let adding = "";
 const opened = new Set();
 // refocus names the control the next drawing gives the keys to: the "+n" or "fewer" of the file just pressed.
 let refocus = "";
+// tagged is the file each drawn row of tags is of, so a press on "+n" or "fewer" draws that file's tags again alone.
+const tagged = new WeakMap();
 
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -146,9 +148,11 @@ function tagsOf(file) {
   const show = (all) => {
     if (all) opened.add(file.blockId); else opened.delete(file.blockId);
     refocus = `${all ? "fewer" : "more"} ${file.blockId}`;
-    draw();
+    // Only this file's tags are drawn again, in each group that lists it; the rest of the screen stays as it is.
+    for (const each of app.querySelectorAll(".tags")) if (tagged.get(each) === file) each.replaceWith(tagsOf(file));
+    fit();
   };
-  return el("span", { className: open ? "tags open" : "tags" },
+  const node = el("span", { className: open ? "tags open" : "tags" },
     shown.map((tag) => el("span", { className: "tag" }, own(tag),
       el("button", { title: say("removeTag", { tag }), ariaLabel: say("removeTag", { tag }), textContent: "×", onclick: () => changeTag(file, tag, false) }))),
     hidden > 0 && keyed(el("button", { className: "tag more", textContent: `+${hidden}`, title: file.tags.join("\n"),
@@ -158,6 +162,8 @@ function tagsOf(file) {
       : el("button", { className: "plain", textContent: "+", title: say("addTag"), ariaLabel: say("addTag"),
         onclick: () => { adding = file.blockId; opened.add(file.blockId); draw(); } }),
     open && keyed(el("button", { className: "plain", textContent: say("fewerTags"), onclick: () => show(false) }), `fewer ${file.blockId}`));
+  tagged.set(node, file);
+  return node;
 }
 
 function where(file) {
@@ -273,9 +279,15 @@ function draw() {
   }
   if (cursor) body.push(el("button", { className: "more", textContent: say("more"), disabled: reading, onclick: () => read(false) }));
   app.replaceChildren(...body);
-  // The content's own height: the document's is the block's as it stands, which would never shrink. While a
-  // read has nothing to show yet, the line saying so tells none: the page keeps the height the block had, and
-  // the lines under it don't move up and down again as the files come.
+  fit();
+}
+
+/**
+ * Tells the page the block's height: the content's own, as the document's is the block's as it stands, which would
+ * never shrink. While a read has nothing to show yet, the line saying so tells none: the page keeps the height the
+ * block had, and the lines under it don't move up and down again as the files come.
+ */
+function fit() {
   if (blockMode && (files.length || begun && !reading)) resize(Math.min(2000, Math.max(120, Math.ceil(app.getBoundingClientRect().height) + 8)));
 }
 
