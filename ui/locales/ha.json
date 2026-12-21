@@ -33,5 +33,22 @@
   "unallowedHere": "Ka bar Tarin Fayiloli ya karanta shafukanka, kuma fayilolinka za su bayyana a nan.",
   "removeTag": "Cire {{tag}}",
   "files_one": "fayil {{count}}",
-  "files_other": "fayiloli {{count}}"
+  "files_other": "fayiloli {{count}}",
+  "refused": {
+    "signIn": "Shiga Leafen don ganin fayilolinka.",
+    "allowFirst": "Da farko ka bar Tarin Fayiloli ya karanta shafukanka, a shafinsa na kansa.",
+    "workspace": "Manhajar ba za ta iya kaiwa wannan wurin aiki a madadinka ba.",
+    "unread": "Ba a iya karanta fayilolinka ba.",
+    "tagsUnread": "Ba a iya karanta alamomin ba.",
+    "cursor": "Wannan wuri ba na wannan jerin ba ne.",
+    "newer": "Wannan Leafen ba zai iya nuna fayilolin wata alama ba tukuna; hakan zai zo da sigarsa ta gaba.",
+    "tagLength_one": "Alama tana da harafi 1 zuwa {{count}}.",
+    "tagLength_other": "Alama tana da haruffa 1 zuwa {{count}}.",
+    "unseen": "Ba za ka iya ganin wannan fayil ba.",
+    "tagsMax_one": "Fayil ɗaya ba ya ɗaukar fiye da alama {{count}}.",
+    "tagsMax_other": "Fayil ɗaya ba ya ɗaukar fiye da alamomi {{count}}.",
+    "notKept": "Ba a ajiye alamar ba.",
+    "nameTag": "Faɗi alamar da za a cire.",
+    "notTakenOff": "Ba a cire alamar ba."
+  }
 }

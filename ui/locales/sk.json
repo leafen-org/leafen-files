@@ -35,5 +35,26 @@
   "files_one": "{{count}} súbor",
   "files_few": "{{count}} súbory",
   "files_many": "{{count}} súboru",
-  "files_other": "{{count}} súborov"
+  "files_other": "{{count}} súborov",
+  "refused": {
+    "signIn": "Prihláste sa do Leafen, aby ste videli svoje súbory.",
+    "allowFirst": "Najprv na vlastnej stránke aplikácie povoľte Zbierke súborov čítať vaše stránky.",
+    "workspace": "Aplikácia nemá za vás prístup k tomuto pracovnému priestoru.",
+    "unread": "Vaše súbory sa nepodarilo prečítať.",
+    "tagsUnread": "Štítky sa nepodarilo prečítať.",
+    "cursor": "Toto miesto nepatrí k tomuto zoznamu.",
+    "newer": "Tento Leafen zatiaľ nevie zobraziť súbory štítka; príde to s jeho ďalšou verziou.",
+    "tagLength_one": "Štítok má 1 až {{count}} znak.",
+    "tagLength_few": "Štítok má 1 až {{count}} znaky.",
+    "tagLength_many": "Štítok má 1 až {{count}} znaku.",
+    "tagLength_other": "Štítok má 1 až {{count}} znakov.",
+    "unseen": "Tento súbor nevidíte.",
+    "tagsMax_one": "Súbor môže mať najviac {{count}} štítok.",
+    "tagsMax_few": "Súbor môže mať najviac {{count}} štítky.",
+    "tagsMax_many": "Súbor môže mať najviac {{count}} štítka.",
+    "tagsMax_other": "Súbor môže mať najviac {{count}} štítkov.",
+    "notKept": "Štítok sa neuložil.",
+    "nameTag": "Zadajte štítok, ktorý chcete odobrať.",
+    "notTakenOff": "Štítok sa neodobral."
+  }
 }

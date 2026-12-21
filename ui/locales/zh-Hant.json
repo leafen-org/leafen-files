@@ -32,5 +32,20 @@
   "unallowed": "請先在檔案合集自己的頁面上允許它讀取你的頁面，之後你的檔案就會顯示在這裡。",
   "unallowedHere": "允許檔案合集讀取你的頁面後，你的檔案就會顯示在這裡。",
   "removeTag": "移除 {{tag}}",
-  "files_other": "{{count}} 個檔案"
+  "files_other": "{{count}} 個檔案",
+  "refused": {
+    "signIn": "登入 Leafen 即可查看你的檔案。",
+    "allowFirst": "請先在檔案合集自己的頁面上允許它讀取你的頁面。",
+    "workspace": "這個應用程式無法以你的身分存取該工作空間。",
+    "unread": "無法讀取你的檔案。",
+    "tagsUnread": "無法讀取標籤。",
+    "cursor": "這個位置不屬於此清單。",
+    "newer": "這個 Leafen 還無法顯示標籤下的檔案；將在下一個版本提供。",
+    "tagLength_other": "標籤長度為 1 到 {{count}} 個字元。",
+    "unseen": "你無法查看這個檔案。",
+    "tagsMax_other": "一個檔案最多可加上 {{count}} 個標籤。",
+    "notKept": "未能儲存標籤。",
+    "nameTag": "請指定要移除的標籤。",
+    "notTakenOff": "未能移除標籤。"
+  }
 }

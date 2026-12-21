@@ -35,5 +35,26 @@
   "files_one": "{{count}} datoteka",
   "files_two": "{{count}} datoteki",
   "files_few": "{{count}} datoteke",
-  "files_other": "{{count}} datotek"
+  "files_other": "{{count}} datotek",
+  "refused": {
+    "signIn": "Prijavite se v Leafen, da vidite svoje datoteke.",
+    "allowFirst": "Najprej na lastni strani aplikacije dovolite Zbirki datotek, da bere vaše strani.",
+    "workspace": "Aplikacija v vašem imenu ne more dostopati do tega delovnega prostora.",
+    "unread": "Vaših datotek ni bilo mogoče prebrati.",
+    "tagsUnread": "Oznak ni bilo mogoče prebrati.",
+    "cursor": "To mesto ne spada v ta seznam.",
+    "newer": "Ta Leafen še ne more prikazati datotek oznake; to pride z njegovo naslednjo različico.",
+    "tagLength_one": "Oznaka ima od 1 do {{count}} znaka.",
+    "tagLength_two": "Oznaka ima od 1 do {{count}} znakov.",
+    "tagLength_few": "Oznaka ima od 1 do {{count}} znakov.",
+    "tagLength_other": "Oznaka ima od 1 do {{count}} znakov.",
+    "unseen": "Te datoteke ne morete videti.",
+    "tagsMax_one": "Datoteka ima lahko največ {{count}} oznako.",
+    "tagsMax_two": "Datoteka ima lahko največ {{count}} oznaki.",
+    "tagsMax_few": "Datoteka ima lahko največ {{count}} oznake.",
+    "tagsMax_other": "Datoteka ima lahko največ {{count}} oznak.",
+    "notKept": "Oznaka ni bila shranjena.",
+    "nameTag": "Navedite oznako, ki jo želite odstraniti.",
+    "notTakenOff": "Oznaka ni bila odstranjena."
+  }
 }

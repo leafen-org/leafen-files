@@ -32,5 +32,20 @@
   "unallowed": "请先在文件合集自己的页面上允许它读取你的页面，之后你的文件就会显示在这里。",
   "unallowedHere": "允许文件合集读取你的页面后，你的文件就会显示在这里。",
   "removeTag": "移除 {{tag}}",
-  "files_other": "{{count}} 个文件"
+  "files_other": "{{count}} 个文件",
+  "refused": {
+    "signIn": "登录 Leafen 即可查看你的文件。",
+    "allowFirst": "请先在文件合集自己的页面上允许它读取你的页面。",
+    "workspace": "此应用无法以你的身份访问该工作空间。",
+    "unread": "无法读取你的文件。",
+    "tagsUnread": "无法读取标签。",
+    "cursor": "该位置不属于此列表。",
+    "newer": "此 Leafen 暂时无法显示标签下的文件；将在下一个版本中提供。",
+    "tagLength_other": "标签长度为 1 到 {{count}} 个字符。",
+    "unseen": "你无法查看该文件。",
+    "tagsMax_other": "一个文件最多可添加 {{count}} 个标签。",
+    "notKept": "未能保存标签。",
+    "nameTag": "请指定要移除的标签。",
+    "notTakenOff": "未能移除标签。"
+  }
 }

@@ -33,5 +33,22 @@
   "unallowedHere": "Let File Collection read your pages, and your files show here.",
   "removeTag": "Take off {{tag}}",
   "files_one": "{{count}} file",
-  "files_other": "{{count}} files"
+  "files_other": "{{count}} files",
+  "refused": {
+    "signIn": "Log in to Leafen to see your files.",
+    "allowFirst": "Let File Collection read your pages first, on its own page.",
+    "workspace": "That workspace isn't one the app reaches for you.",
+    "unread": "Your files couldn't be read.",
+    "tagsUnread": "The tags couldn't be read.",
+    "cursor": "That cursor isn't one of this list's.",
+    "newer": "This Leafen can't show a tag's files yet: it comes with its next version.",
+    "tagLength_one": "A tag has 1 to {{count}} character.",
+    "tagLength_other": "A tag has 1 to {{count}} characters.",
+    "unseen": "That file isn't one you can see.",
+    "tagsMax_one": "A file has at most {{count}} tag.",
+    "tagsMax_other": "A file has at most {{count}} tags.",
+    "notKept": "The tag wasn't kept.",
+    "nameTag": "Name the tag to take off.",
+    "notTakenOff": "The tag wasn't taken off."
+  }
 }

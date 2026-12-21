@@ -34,5 +34,24 @@
   "removeTag": "Quitar {{tag}}",
   "files_one": "{{count}} archivo",
   "files_many": "{{count}} de archivos",
-  "files_other": "{{count}} archivos"
+  "files_other": "{{count}} archivos",
+  "refused": {
+    "signIn": "Inicia sesión en Leafen para ver tus archivos.",
+    "allowFirst": "Primero permite que Colección de archivos lea tus páginas, en su propia página.",
+    "workspace": "La aplicación no puede acceder a ese espacio de trabajo por ti.",
+    "unread": "No se pudieron leer tus archivos.",
+    "tagsUnread": "No se pudieron leer las etiquetas.",
+    "cursor": "Esa posición no pertenece a esta lista.",
+    "newer": "Este Leafen aún no puede mostrar los archivos de una etiqueta; llegará con su próxima versión.",
+    "tagLength_one": "Una etiqueta tiene de 1 a {{count}} carácter.",
+    "tagLength_many": "Una etiqueta tiene de 1 a {{count}} de caracteres.",
+    "tagLength_other": "Una etiqueta tiene de 1 a {{count}} caracteres.",
+    "unseen": "No puedes ver ese archivo.",
+    "tagsMax_one": "Un archivo admite como máximo {{count}} etiqueta.",
+    "tagsMax_many": "Un archivo admite como máximo {{count}} de etiquetas.",
+    "tagsMax_other": "Un archivo admite como máximo {{count}} etiquetas.",
+    "notKept": "No se guardó la etiqueta.",
+    "nameTag": "Indica la etiqueta que quieres quitar.",
+    "notTakenOff": "No se quitó la etiqueta."
+  }
 }

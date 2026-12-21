@@ -34,5 +34,24 @@
   "removeTag": "Elimină {{tag}}",
   "files_one": "{{count}} fișier",
   "files_few": "{{count}} fișiere",
-  "files_other": "{{count}} de fișiere"
+  "files_other": "{{count}} de fișiere",
+  "refused": {
+    "signIn": "Conectează-te la Leafen ca să-ți vezi fișierele.",
+    "allowFirst": "Mai întâi permite Colecției de fișiere să-ți citească paginile, pe pagina sa.",
+    "workspace": "Aplicația nu poate accesa acel spațiu de lucru în numele tău.",
+    "unread": "Fișierele tale nu au putut fi citite.",
+    "tagsUnread": "Etichetele nu au putut fi citite.",
+    "cursor": "Acea poziție nu aparține acestei liste.",
+    "newer": "Acest Leafen nu poate încă afișa fișierele unei etichete; asta vine odată cu următoarea sa versiune.",
+    "tagLength_one": "O etichetă are între 1 și {{count}} caracter.",
+    "tagLength_few": "O etichetă are între 1 și {{count}} caractere.",
+    "tagLength_other": "O etichetă are între 1 și {{count}} de caractere.",
+    "unseen": "Nu poți vedea acel fișier.",
+    "tagsMax_one": "Un fișier poate avea cel mult {{count}} etichetă.",
+    "tagsMax_few": "Un fișier poate avea cel mult {{count}} etichete.",
+    "tagsMax_other": "Un fișier poate avea cel mult {{count}} de etichete.",
+    "notKept": "Eticheta nu a fost salvată.",
+    "nameTag": "Indică eticheta de eliminat.",
+    "notTakenOff": "Eticheta nu a fost eliminată."
+  }
 }

@@ -33,5 +33,22 @@
   "unallowedHere": "Salli Tiedostokokoelman lukea sivujasi, niin tiedostosi näkyvät tässä.",
   "removeTag": "Poista {{tag}}",
   "files_one": "{{count}} tiedosto",
-  "files_other": "{{count}} tiedostoa"
+  "files_other": "{{count}} tiedostoa",
+  "refused": {
+    "signIn": "Kirjaudu Leafeniin nähdäksesi tiedostosi.",
+    "allowFirst": "Salli ensin Tiedostokokoelman lukea sivujasi sen omalla sivulla.",
+    "workspace": "Sovellus ei pääse siihen työtilaan puolestasi.",
+    "unread": "Tiedostojasi ei voitu lukea.",
+    "tagsUnread": "Tageja ei voitu lukea.",
+    "cursor": "Se kohta ei kuulu tähän luetteloon.",
+    "newer": "Tämä Leafen ei vielä voi näyttää tagin tiedostoja; se tulee sen seuraavassa versiossa.",
+    "tagLength_one": "Tagissa on 1–{{count}} merkki.",
+    "tagLength_other": "Tagissa on 1–{{count}} merkkiä.",
+    "unseen": "Et voi nähdä sitä tiedostoa.",
+    "tagsMax_one": "Tiedostolla voi olla enintään {{count}} tagi.",
+    "tagsMax_other": "Tiedostolla voi olla enintään {{count}} tagia.",
+    "notKept": "Tagia ei tallennettu.",
+    "nameTag": "Kerro, mikä tagi poistetaan.",
+    "notTakenOff": "Tagia ei poistettu."
+  }
 }

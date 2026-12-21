@@ -33,5 +33,22 @@
   "unallowedHere": "Ruhusu Mkusanyiko wa Faili usome kurasa zako, na faili zako zitaonekana hapa.",
   "removeTag": "Ondoa {{tag}}",
   "files_one": "faili {{count}}",
-  "files_other": "faili {{count}}"
+  "files_other": "faili {{count}}",
+  "refused": {
+    "signIn": "Ingia kwenye Leafen ili uone faili zako.",
+    "allowFirst": "Kwanza ruhusu Mkusanyiko wa Faili usome kurasa zako, kwenye ukurasa wake wenyewe.",
+    "workspace": "Programu haiwezi kufikia nafasi hiyo ya kazi kwa niaba yako.",
+    "unread": "Faili zako hazikuweza kusomwa.",
+    "tagsUnread": "Lebo hazikuweza kusomwa.",
+    "cursor": "Nafasi hiyo si ya orodha hii.",
+    "newer": "Leafen hii bado haiwezi kuonyesha faili za lebo; hilo litakuja na toleo lake lijalo.",
+    "tagLength_one": "Lebo ina herufi 1 hadi {{count}}.",
+    "tagLength_other": "Lebo ina herufi 1 hadi {{count}}.",
+    "unseen": "Huwezi kuona faili hiyo.",
+    "tagsMax_one": "Faili moja inaweza kuwa na hadi lebo {{count}}.",
+    "tagsMax_other": "Faili moja inaweza kuwa na hadi lebo {{count}}.",
+    "notKept": "Lebo haikuhifadhiwa.",
+    "nameTag": "Taja lebo ya kuondoa.",
+    "notTakenOff": "Lebo haikuondolewa."
+  }
 }

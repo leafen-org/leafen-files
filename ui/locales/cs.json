@@ -35,5 +35,26 @@
   "files_one": "{{count}} soubor",
   "files_few": "{{count}} soubory",
   "files_many": "{{count}} souboru",
-  "files_other": "{{count}} souborů"
+  "files_other": "{{count}} souborů",
+  "refused": {
+    "signIn": "Přihlaste se do Leafen, abyste viděli své soubory.",
+    "allowFirst": "Nejprve na vlastní stránce aplikace povolte Sbírce souborů číst vaše stránky.",
+    "workspace": "Aplikace k tomuto pracovnímu prostoru za vás nemá přístup.",
+    "unread": "Vaše soubory se nepodařilo přečíst.",
+    "tagsUnread": "Štítky se nepodařilo přečíst.",
+    "cursor": "Toto místo nepatří k tomuto seznamu.",
+    "newer": "Tento Leafen zatím neumí zobrazit soubory štítku; přijde to s jeho další verzí.",
+    "tagLength_one": "Štítek má 1 až {{count}} znak.",
+    "tagLength_few": "Štítek má 1 až {{count}} znaky.",
+    "tagLength_many": "Štítek má 1 až {{count}} znaku.",
+    "tagLength_other": "Štítek má 1 až {{count}} znaků.",
+    "unseen": "Tento soubor nevidíte.",
+    "tagsMax_one": "Soubor může mít nejvýše {{count}} štítek.",
+    "tagsMax_few": "Soubor může mít nejvýše {{count}} štítky.",
+    "tagsMax_many": "Soubor může mít nejvýše {{count}} štítku.",
+    "tagsMax_other": "Soubor může mít nejvýše {{count}} štítků.",
+    "notKept": "Štítek se neuložil.",
+    "nameTag": "Zadejte štítek, který chcete odebrat.",
+    "notTakenOff": "Štítek se neodebral."
+  }
 }

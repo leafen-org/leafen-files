@@ -33,5 +33,22 @@
   "unallowedHere": "Sta Bestandsverzameling toe je pagina's te lezen, dan verschijnen je bestanden hier.",
   "removeTag": "{{tag}} verwijderen",
   "files_one": "{{count}} bestand",
-  "files_other": "{{count}} bestanden"
+  "files_other": "{{count}} bestanden",
+  "refused": {
+    "signIn": "Log in bij Leafen om je bestanden te zien.",
+    "allowFirst": "Sta Bestandsverzameling eerst toe je pagina's te lezen, op de eigen pagina van de app.",
+    "workspace": "De app kan die workspace niet voor je bereiken.",
+    "unread": "Je bestanden konden niet worden gelezen.",
+    "tagsUnread": "De tags konden niet worden gelezen.",
+    "cursor": "Die positie hoort niet bij deze lijst.",
+    "newer": "Deze Leafen kan de bestanden van een tag nog niet tonen; dat komt met de volgende versie.",
+    "tagLength_one": "Een tag heeft 1 tot {{count}} teken.",
+    "tagLength_other": "Een tag heeft 1 tot {{count}} tekens.",
+    "unseen": "Dat bestand kun je niet zien.",
+    "tagsMax_one": "Een bestand heeft maximaal {{count}} tag.",
+    "tagsMax_other": "Een bestand heeft maximaal {{count}} tags.",
+    "notKept": "De tag is niet bewaard.",
+    "nameTag": "Geef de tag op die eraf moet.",
+    "notTakenOff": "De tag is niet verwijderd."
+  }
 }

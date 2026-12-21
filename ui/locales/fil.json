@@ -33,5 +33,22 @@
   "unallowedHere": "Payagan ang Koleksyon ng File na basahin ang mga page mo, at lalabas dito ang mga file mo.",
   "removeTag": "Alisin ang {{tag}}",
   "files_one": "{{count}} file",
-  "files_other": "{{count}} na file"
+  "files_other": "{{count}} na file",
+  "refused": {
+    "signIn": "Mag-log in sa Leafen para makita ang mga file mo.",
+    "allowFirst": "Payagan muna ang Koleksyon ng File na basahin ang mga page mo, sa sarili nitong page.",
+    "workspace": "Hindi maabot ng app ang workspace na iyon para sa iyo.",
+    "unread": "Hindi mabasa ang mga file mo.",
+    "tagsUnread": "Hindi mabasa ang mga tag.",
+    "cursor": "Hindi bahagi ng listahang ito ang posisyong iyon.",
+    "newer": "Hindi pa maipakita ng Leafen na ito ang mga file ng isang tag; darating iyon sa susunod nitong bersyon.",
+    "tagLength_one": "May 1 hanggang {{count}} character ang isang tag.",
+    "tagLength_other": "May 1 hanggang {{count}} character ang isang tag.",
+    "unseen": "Hindi mo makikita ang file na iyon.",
+    "tagsMax_one": "Hanggang {{count}} tag lang ang kaya ng isang file.",
+    "tagsMax_other": "Hanggang {{count}} tag lang ang kaya ng isang file.",
+    "notKept": "Hindi na-save ang tag.",
+    "nameTag": "Sabihin kung aling tag ang aalisin.",
+    "notTakenOff": "Hindi naalis ang tag."
+  }
 }

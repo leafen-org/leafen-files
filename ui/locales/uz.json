@@ -33,5 +33,22 @@
   "unallowedHere": "Fayllar to‘plamiga sahifalaringizni o‘qishga ruxsat bering, shunda fayllaringiz shu yerda ko‘rinadi.",
   "removeTag": "{{tag}} tegini olib tashlash",
   "files_one": "{{count}} ta fayl",
-  "files_other": "{{count}} ta fayl"
+  "files_other": "{{count}} ta fayl",
+  "refused": {
+    "signIn": "Fayllaringizni ko‘rish uchun Leafen tizimiga kiring.",
+    "allowFirst": "Avval ilovaning o‘z sahifasida Fayllar to‘plamiga sahifalaringizni o‘qishga ruxsat bering.",
+    "workspace": "Ilova bu ish maydoniga siz nomingizdan kira olmaydi.",
+    "unread": "Fayllaringizni o‘qib bo‘lmadi.",
+    "tagsUnread": "Teglarni o‘qib bo‘lmadi.",
+    "cursor": "Bu joy ushbu ro‘yxatga tegishli emas.",
+    "newer": "Bu Leafen hozircha tegning fayllarini ko‘rsata olmaydi; bu uning keyingi versiyasi bilan keladi.",
+    "tagLength_one": "Teg kamida 1, ko‘pi bilan {{count}} ta belgidan iborat bo‘ladi.",
+    "tagLength_other": "Teg kamida 1, ko‘pi bilan {{count}} ta belgidan iborat bo‘ladi.",
+    "unseen": "Bu faylni ko‘ra olmaysiz.",
+    "tagsMax_one": "Bitta faylga ko‘pi bilan {{count}} ta teg qo‘yish mumkin.",
+    "tagsMax_other": "Bitta faylga ko‘pi bilan {{count}} ta teg qo‘yish mumkin.",
+    "notKept": "Teg saqlanmadi.",
+    "nameTag": "Olib tashlanadigan tegni ko‘rsating.",
+    "notTakenOff": "Teg olib tashlanmadi."
+  }
 }

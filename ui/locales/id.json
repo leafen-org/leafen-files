@@ -32,5 +32,20 @@
   "unallowed": "Izinkan Koleksi File membaca halaman Anda terlebih dahulu, di halamannya sendiri: setelah itu file Anda akan muncul di sini.",
   "unallowedHere": "Izinkan Koleksi File membaca halaman Anda, dan file Anda akan muncul di sini.",
   "removeTag": "Lepaskan {{tag}}",
-  "files_other": "{{count}} file"
+  "files_other": "{{count}} file",
+  "refused": {
+    "signIn": "Masuk ke Leafen untuk melihat file Anda.",
+    "allowFirst": "Izinkan Koleksi File membaca halaman Anda terlebih dahulu, di halamannya sendiri.",
+    "workspace": "Aplikasi tidak dapat menjangkau ruang kerja itu atas nama Anda.",
+    "unread": "File Anda tidak dapat dibaca.",
+    "tagsUnread": "Tag tidak dapat dibaca.",
+    "cursor": "Posisi itu bukan bagian dari daftar ini.",
+    "newer": "Leafen ini belum dapat menampilkan file dari sebuah tag; fitur itu hadir di versi berikutnya.",
+    "tagLength_other": "Tag terdiri dari 1 hingga {{count}} karakter.",
+    "unseen": "Anda tidak dapat melihat file itu.",
+    "tagsMax_other": "Satu file paling banyak memiliki {{count}} tag.",
+    "notKept": "Tag tidak tersimpan.",
+    "nameTag": "Sebutkan tag yang akan dilepas.",
+    "notTakenOff": "Tag tidak terlepas."
+  }
 }

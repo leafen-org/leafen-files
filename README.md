@@ -60,6 +60,8 @@ screen (`ui/app.js`) is the app's page and, in a page, its block; it shows a
 picture's 512-pixel copy through the SDK's `fileURL`, which Leafen reads as
 the person looking, the way they would download it. Its words are in
 `ui/locales/`, one file for each of the 58 languages Leafen speaks, read
-through the SDK's `words()` in the person's language.
+through the SDK's `words()` in the person's language. The worker refuses with
+a short code and its values (`{"refused": "tagsMax", "count": 20}`), which the
+screen says in those words, under `refused`.
 
 Licensed under the Apache License 2.0 (`LICENSE`, `NOTICE`).

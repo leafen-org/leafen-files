@@ -33,5 +33,22 @@
   "unallowedHere": "Erlaube der Dateisammlung, deine Seiten zu lesen, dann erscheinen deine Dateien hier.",
   "removeTag": "{{tag}} entfernen",
   "files_one": "{{count}} Datei",
-  "files_other": "{{count}} Dateien"
+  "files_other": "{{count}} Dateien",
+  "refused": {
+    "signIn": "Melde dich bei Leafen an, um deine Dateien zu sehen.",
+    "allowFirst": "Erlaube der Dateisammlung zuerst auf ihrer eigenen Seite, deine Seiten zu lesen.",
+    "workspace": "Auf diesen Workspace kann die App für dich nicht zugreifen.",
+    "unread": "Deine Dateien konnten nicht gelesen werden.",
+    "tagsUnread": "Die Tags konnten nicht gelesen werden.",
+    "cursor": "Diese Stelle gehört nicht zu dieser Liste.",
+    "newer": "Dieses Leafen kann die Dateien eines Tags noch nicht zeigen; das kommt mit der nächsten Version.",
+    "tagLength_one": "Ein Tag hat 1 bis {{count}} Zeichen.",
+    "tagLength_other": "Ein Tag hat 1 bis {{count}} Zeichen.",
+    "unseen": "Diese Datei kannst du nicht sehen.",
+    "tagsMax_one": "Eine Datei hat höchstens {{count}} Tag.",
+    "tagsMax_other": "Eine Datei hat höchstens {{count}} Tags.",
+    "notKept": "Der Tag wurde nicht gespeichert.",
+    "nameTag": "Gib den Tag an, der entfernt werden soll.",
+    "notTakenOff": "Der Tag wurde nicht entfernt."
+  }
 }

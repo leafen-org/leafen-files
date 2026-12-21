@@ -32,5 +32,20 @@
   "unallowed": "Trước tiên, hãy cho phép Bộ sưu tập tệp đọc các trang của bạn, ngay trên trang riêng của nó: sau đó các tệp của bạn sẽ hiện ở đây.",
   "unallowedHere": "Hãy cho phép Bộ sưu tập tệp đọc các trang của bạn, các tệp của bạn sẽ hiện ở đây.",
   "removeTag": "Gỡ {{tag}}",
-  "files_other": "{{count}} tệp"
+  "files_other": "{{count}} tệp",
+  "refused": {
+    "signIn": "Đăng nhập Leafen để xem các tệp của bạn.",
+    "allowFirst": "Trước tiên, hãy cho phép Bộ sưu tập tệp đọc các trang của bạn, ngay trên trang riêng của nó.",
+    "workspace": "Ứng dụng không thể truy cập không gian làm việc đó thay cho bạn.",
+    "unread": "Không đọc được các tệp của bạn.",
+    "tagsUnread": "Không đọc được các thẻ.",
+    "cursor": "Vị trí đó không thuộc danh sách này.",
+    "newer": "Leafen này chưa thể hiển thị các tệp của một thẻ; tính năng này sẽ có trong phiên bản tiếp theo.",
+    "tagLength_other": "Thẻ có từ 1 đến {{count}} ký tự.",
+    "unseen": "Bạn không thể xem tệp đó.",
+    "tagsMax_other": "Mỗi tệp có tối đa {{count}} thẻ.",
+    "notKept": "Chưa lưu được thẻ.",
+    "nameTag": "Hãy nêu thẻ cần gỡ.",
+    "notTakenOff": "Chưa gỡ được thẻ."
+  }
 }

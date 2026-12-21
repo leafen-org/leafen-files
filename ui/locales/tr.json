@@ -33,5 +33,22 @@
   "unallowedHere": "Dosya Koleksiyonu'nun sayfalarınızı okumasına izin verin, dosyalarınız burada görünsün.",
   "removeTag": "{{tag}} etiketini kaldır",
   "files_one": "{{count}} dosya",
-  "files_other": "{{count}} dosya"
+  "files_other": "{{count}} dosya",
+  "refused": {
+    "signIn": "Dosyalarınızı görmek için Leafen'de oturum açın.",
+    "allowFirst": "Önce uygulamanın kendi sayfasında Dosya Koleksiyonu'nun sayfalarınızı okumasına izin verin.",
+    "workspace": "Uygulama bu çalışma alanına sizin adınıza erişemiyor.",
+    "unread": "Dosyalarınız okunamadı.",
+    "tagsUnread": "Etiketler okunamadı.",
+    "cursor": "Bu konum bu listeye ait değil.",
+    "newer": "Bu Leafen bir etiketin dosyalarını henüz gösteremiyor; bu, sonraki sürümüyle gelecek.",
+    "tagLength_one": "Bir etiket 1 ila {{count}} karakter olur.",
+    "tagLength_other": "Bir etiket 1 ila {{count}} karakter olur.",
+    "unseen": "Bu dosyayı göremezsiniz.",
+    "tagsMax_one": "Bir dosyada en fazla {{count}} etiket olabilir.",
+    "tagsMax_other": "Bir dosyada en fazla {{count}} etiket olabilir.",
+    "notKept": "Etiket kaydedilmedi.",
+    "nameTag": "Kaldırılacak etiketi belirtin.",
+    "notTakenOff": "Etiket kaldırılmadı."
+  }
 }

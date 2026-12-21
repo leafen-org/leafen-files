@@ -49,6 +49,19 @@ const glyphText = { document: "DOC", image: "IMG", video: "VID", audio: "AUD", o
 const sized = (bytes) => bytes < 1024 ? `${bytes} B` : bytes < 1048576 ? `${(bytes / 1024).toFixed(0)} KB` : `${(bytes / 1048576).toFixed(1)} MB`;
 const dated = (when) => { try { return new Date(when).toLocaleDateString(place.language || undefined); } catch { return ""; } };
 
+/**
+ * What went wrong, in its person's words: the worker refuses with a code and the values its words
+ * take ({"refused": "tagsMax", "count": 20}), which ui/locales word under "refused"; anything else —
+ * the page's own refusal, Leafen's — says what it says.
+ */
+function why(error) {
+  try {
+    const { refused, ...values } = JSON.parse(error.message);
+    if (typeof refused === "string") return say(`refused.${refused}`, values);
+  } catch { /* not the worker's */ }
+  return error.message;
+}
+
 async function readTags() {
   try { tagList = (await run("tags", { workspace: view.workspace })).tags; } catch { tagList = []; }
 }
@@ -65,7 +78,7 @@ async function read(fresh) {
     cursor = answer.nextCursor ?? "";
     only = answer.only ?? "";
   } catch (error) {
-    problem = say("failed", { reason: error.message });
+    problem = say("failed", { reason: why(error) });
   }
   reading = false;
   draw();
@@ -80,7 +93,7 @@ async function changeTag(file, tag, add) {
     adding = "";
     await readTags();
   } catch (error) {
-    problem = say("failed", { reason: error.message });
+    problem = say("failed", { reason: why(error) });
   }
   draw();
 }
@@ -198,7 +211,7 @@ function settings() {
       onchange: (event) => { view.page = event.target.checked ? place.pageId : ""; read(true); } }), say("thisPage")),
     el("div", { className: "bar" },
       el("button", { textContent: say("save"), onclick: async () => {
-        try { await setProps(kept); editing = false; } catch (error) { problem = say("failed", { reason: error.message }); }
+        try { await setProps(kept); editing = false; } catch (error) { problem = say("failed", { reason: why(error) }); }
         draw();
       } }),
       el("button", { textContent: say("cancel"), onclick: () => { editing = false; Object.assign(view, place.props ?? {}); read(true); } })));
@@ -244,7 +257,7 @@ async function start() {
   if (place.theme) document.documentElement.dataset.theme = place.theme;
   draw();
   // The workspaces it reaches for the person: none until they let it read their pages.
-  try { place.workspaces = (await run("workspaces")).workspaces; } catch (error) { problem = say("failed", { reason: error.message }); }
+  try { place.workspaces = (await run("workspaces")).workspaces; } catch (error) { problem = say("failed", { reason: why(error) }); }
   unallowed = Array.isArray(place.workspaces) && place.workspaces.length === 0;
   if (blockMode) {
     view.workspace = place.workspaceId ?? "";

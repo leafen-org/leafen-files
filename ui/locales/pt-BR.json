@@ -34,5 +34,24 @@
   "removeTag": "Remover {{tag}}",
   "files_one": "{{count}} arquivo",
   "files_many": "{{count}} de arquivos",
-  "files_other": "{{count}} arquivos"
+  "files_other": "{{count}} arquivos",
+  "refused": {
+    "signIn": "Faça login no Leafen para ver seus arquivos.",
+    "allowFirst": "Primeiro, permita que a Coleção de arquivos leia suas páginas, na própria página dela.",
+    "workspace": "O app não consegue acessar esse espaço de trabalho por você.",
+    "unread": "Não foi possível ler seus arquivos.",
+    "tagsUnread": "Não foi possível ler as tags.",
+    "cursor": "Essa posição não pertence a esta lista.",
+    "newer": "Este Leafen ainda não consegue mostrar os arquivos de uma tag; isso chega com a próxima versão.",
+    "tagLength_one": "Uma tag tem de 1 a {{count}} caractere.",
+    "tagLength_many": "Uma tag tem de 1 a {{count}} de caracteres.",
+    "tagLength_other": "Uma tag tem de 1 a {{count}} caracteres.",
+    "unseen": "Você não pode ver esse arquivo.",
+    "tagsMax_one": "Um arquivo aceita no máximo {{count}} tag.",
+    "tagsMax_many": "Um arquivo aceita no máximo {{count}} de tags.",
+    "tagsMax_other": "Um arquivo aceita no máximo {{count}} tags.",
+    "notKept": "A tag não foi salva.",
+    "nameTag": "Informe a tag que deseja remover.",
+    "notTakenOff": "A tag não foi removida."
+  }
 }

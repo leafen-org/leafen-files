@@ -33,5 +33,22 @@
   "unallowedHere": "Engedélyezd a Fájlgyűjteménynek, hogy olvassa az oldalaidat, és itt megjelennek a fájljaid.",
   "removeTag": "{{tag}} eltávolítása",
   "files_one": "{{count}} fájl",
-  "files_other": "{{count}} fájl"
+  "files_other": "{{count}} fájl",
+  "refused": {
+    "signIn": "Jelentkezz be a Leafenbe a fájljaid megtekintéséhez.",
+    "allowFirst": "Először a Fájlgyűjtemény saját oldalán engedélyezd, hogy olvassa az oldalaidat.",
+    "workspace": "Az alkalmazás nem fér hozzá helyetted ehhez a munkaterülethez.",
+    "unread": "A fájljaidat nem sikerült beolvasni.",
+    "tagsUnread": "A címkéket nem sikerült beolvasni.",
+    "cursor": "Ez a hely nem ehhez a listához tartozik.",
+    "newer": "Ez a Leafen még nem tudja megmutatni egy címke fájljait; ez a következő verziójával érkezik.",
+    "tagLength_one": "Egy címke 1–{{count}} karakteres lehet.",
+    "tagLength_other": "Egy címke 1–{{count}} karakteres lehet.",
+    "unseen": "Ezt a fájlt nem láthatod.",
+    "tagsMax_one": "Egy fájlon legfeljebb {{count}} címke lehet.",
+    "tagsMax_other": "Egy fájlon legfeljebb {{count}} címke lehet.",
+    "notKept": "A címke nem mentődött el.",
+    "nameTag": "Add meg a levenni kívánt címkét.",
+    "notTakenOff": "A címkét nem sikerült levenni."
+  }
 }

@@ -34,5 +34,24 @@
   "removeTag": "Retirer {{tag}}",
   "files_one": "{{count}} fichier",
   "files_many": "{{count}} de fichiers",
-  "files_other": "{{count}} fichiers"
+  "files_other": "{{count}} fichiers",
+  "refused": {
+    "signIn": "Connectez-vous à Leafen pour voir vos fichiers.",
+    "allowFirst": "Autorisez d’abord Collection de fichiers à lire vos pages, sur sa propre page.",
+    "workspace": "L’application ne peut pas accéder à cet espace de travail pour vous.",
+    "unread": "Vos fichiers n’ont pas pu être lus.",
+    "tagsUnread": "Les étiquettes n’ont pas pu être lues.",
+    "cursor": "Cette position n’appartient pas à cette liste.",
+    "newer": "Ce Leafen ne peut pas encore afficher les fichiers d’une étiquette : cela arrivera avec sa prochaine version.",
+    "tagLength_one": "Une étiquette compte de 1 à {{count}} caractère.",
+    "tagLength_many": "Une étiquette compte de 1 à {{count}} de caractères.",
+    "tagLength_other": "Une étiquette compte de 1 à {{count}} caractères.",
+    "unseen": "Vous ne pouvez pas voir ce fichier.",
+    "tagsMax_one": "Un fichier accepte au maximum {{count}} étiquette.",
+    "tagsMax_many": "Un fichier accepte au maximum {{count}} d’étiquettes.",
+    "tagsMax_other": "Un fichier accepte au maximum {{count}} étiquettes.",
+    "notKept": "L’étiquette n’a pas été enregistrée.",
+    "nameTag": "Indiquez l’étiquette à retirer.",
+    "notTakenOff": "L’étiquette n’a pas été retirée."
+  }
 }

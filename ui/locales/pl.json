@@ -35,5 +35,26 @@
   "files_one": "{{count}} plik",
   "files_few": "{{count}} pliki",
   "files_many": "{{count}} plików",
-  "files_other": "{{count}} pliku"
+  "files_other": "{{count}} pliku",
+  "refused": {
+    "signIn": "Zaloguj się do Leafen, aby zobaczyć swoje pliki.",
+    "allowFirst": "Najpierw na stronie aplikacji pozwól Kolekcji plików odczytywać Twoje strony.",
+    "workspace": "Aplikacja nie ma dostępu do tej przestrzeni roboczej w Twoim imieniu.",
+    "unread": "Nie udało się odczytać Twoich plików.",
+    "tagsUnread": "Nie udało się odczytać tagów.",
+    "cursor": "To miejsce nie należy do tej listy.",
+    "newer": "Ten Leafen nie może jeszcze pokazać plików z danym tagiem; pojawi się to w jego następnej wersji.",
+    "tagLength_one": "Tag musi mieć od 1 do {{count}} znaku.",
+    "tagLength_few": "Tag musi mieć od 1 do {{count}} znaków.",
+    "tagLength_many": "Tag musi mieć od 1 do {{count}} znaków.",
+    "tagLength_other": "Tag musi mieć od 1 do {{count}} znaku.",
+    "unseen": "Nie możesz zobaczyć tego pliku.",
+    "tagsMax_one": "Plik może mieć maksymalnie {{count}} tag.",
+    "tagsMax_few": "Plik może mieć maksymalnie {{count}} tagi.",
+    "tagsMax_many": "Plik może mieć maksymalnie {{count}} tagów.",
+    "tagsMax_other": "Plik może mieć maksymalnie {{count}} tagu.",
+    "notKept": "Tag nie został zapisany.",
+    "nameTag": "Podaj tag do usunięcia.",
+    "notTakenOff": "Tag nie został usunięty."
+  }
 }

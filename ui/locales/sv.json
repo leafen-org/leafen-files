@@ -33,5 +33,22 @@
   "unallowedHere": "Låt Filsamling läsa dina sidor, så visas dina filer här.",
   "removeTag": "Ta bort {{tag}}",
   "files_one": "{{count}} fil",
-  "files_other": "{{count}} filer"
+  "files_other": "{{count}} filer",
+  "refused": {
+    "signIn": "Logga in på Leafen för att se dina filer.",
+    "allowFirst": "Låt först Filsamling läsa dina sidor, på appens egen sida.",
+    "workspace": "Appen kan inte nå den arbetsytan åt dig.",
+    "unread": "Dina filer kunde inte läsas.",
+    "tagsUnread": "Taggarna kunde inte läsas.",
+    "cursor": "Den positionen hör inte till den här listan.",
+    "newer": "Den här Leafen kan inte visa en taggs filer än; det kommer med nästa version.",
+    "tagLength_one": "En tagg har 1 till {{count}} tecken.",
+    "tagLength_other": "En tagg har 1 till {{count}} tecken.",
+    "unseen": "Den filen kan du inte se.",
+    "tagsMax_one": "En fil har högst {{count}} tagg.",
+    "tagsMax_other": "En fil har högst {{count}} taggar.",
+    "notKept": "Taggen sparades inte.",
+    "nameTag": "Ange taggen som ska tas bort.",
+    "notTakenOff": "Taggen togs inte bort."
+  }
 }

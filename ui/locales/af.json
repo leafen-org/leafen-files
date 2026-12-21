@@ -33,5 +33,22 @@
   "unallowedHere": "Laat Lêerversameling toe om jou bladsye te lees, en jou lêers verskyn hier.",
   "removeTag": "Haal {{tag}} af",
   "files_one": "{{count}} lêer",
-  "files_other": "{{count}} lêers"
+  "files_other": "{{count}} lêers",
+  "refused": {
+    "signIn": "Meld aan by Leafen om jou lêers te sien.",
+    "allowFirst": "Laat Lêerversameling eers toe om jou bladsye te lees, op sy eie bladsy.",
+    "workspace": "Die app kan nie daardie werkruimte namens jou bereik nie.",
+    "unread": "Jou lêers kon nie gelees word nie.",
+    "tagsUnread": "Die etikette kon nie gelees word nie.",
+    "cursor": "Daardie posisie behoort nie aan hierdie lys nie.",
+    "newer": "Hierdie Leafen kan nog nie 'n etiket se lêers wys nie; dit kom met sy volgende weergawe.",
+    "tagLength_one": "'n Etiket het 1 tot {{count}} karakter.",
+    "tagLength_other": "'n Etiket het 1 tot {{count}} karakters.",
+    "unseen": "Jy kan nie daardie lêer sien nie.",
+    "tagsMax_one": "'n Lêer het hoogstens {{count}} etiket.",
+    "tagsMax_other": "'n Lêer het hoogstens {{count}} etikette.",
+    "notKept": "Die etiket is nie bewaar nie.",
+    "nameTag": "Noem die etiket wat afgehaal moet word.",
+    "notTakenOff": "Die etiket is nie afgehaal nie."
+  }
 }

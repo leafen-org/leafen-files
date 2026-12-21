@@ -33,5 +33,22 @@
   "unallowedHere": "Fayl kolleksiyasına səhifələrinizi oxumağa icazə verin, fayllarınız burada görünəcək.",
   "removeTag": "{{tag}} teqini sil",
   "files_one": "{{count}} fayl",
-  "files_other": "{{count}} fayl"
+  "files_other": "{{count}} fayl",
+  "refused": {
+    "signIn": "Fayllarınızı görmək üçün Leafen-ə daxil olun.",
+    "allowFirst": "Əvvəlcə tətbiqin öz səhifəsində Fayl kolleksiyasına səhifələrinizi oxumağa icazə verin.",
+    "workspace": "Tətbiq sizin adınıza həmin iş sahəsinə çata bilmir.",
+    "unread": "Fayllarınızı oxumaq mümkün olmadı.",
+    "tagsUnread": "Teqləri oxumaq mümkün olmadı.",
+    "cursor": "Bu mövqe bu siyahıya aid deyil.",
+    "newer": "Bu Leafen hələ teqin fayllarını göstərə bilmir; bu, növbəti versiyası ilə gələcək.",
+    "tagLength_one": "Teqdə ən azı 1, ən çoxu {{count}} simvol olur.",
+    "tagLength_other": "Teqdə ən azı 1, ən çoxu {{count}} simvol olur.",
+    "unseen": "Bu faylı görə bilməzsiniz.",
+    "tagsMax_one": "Bir faylda ən çoxu {{count}} teq ola bilər.",
+    "tagsMax_other": "Bir faylda ən çoxu {{count}} teq ola bilər.",
+    "notKept": "Teq yadda saxlanmadı.",
+    "nameTag": "Silinəcək teqi göstərin.",
+    "notTakenOff": "Teq silinmədi."
+  }
 }

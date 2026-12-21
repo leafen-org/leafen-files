@@ -8,6 +8,7 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/url"
 	"sort"
@@ -57,6 +58,38 @@ type listed struct {
 	Actors     []actor `json:"actors"`
 }
 
+// refusal is a refusal its person reads in their own language: a short
+// code and the values its words take, such as a count. The screen words it
+// from ui/locales ("refused"), and an agent reads the code as it is.
+type refusal struct {
+	code   string
+	values map[string]any
+}
+
+func (r refusal) Error() string {
+	answer := map[string]any{"refused": r.code}
+	for name, value := range r.values {
+		answer[name] = value
+	}
+	data, _ := json.Marshal(answer)
+	return string(data)
+}
+
+// refuse refuses the action as {"refused": code, …values}.
+func refuse(code string, values map[string]any) int32 {
+	return fail(refusal{code, values}.Error())
+}
+
+// unread refuses an action whose files couldn't be read: by the refusal it
+// met, or by saying so, with what went wrong for an agent or the app's record.
+func unread(err error) int32 {
+	var met refusal
+	if errors.As(err, &met) {
+		return fail(met.Error())
+	}
+	return refuse("unread", map[string]any{"detail": err.Error()})
+}
+
 type asked struct {
 	Workspace string `json:"workspace"`
 	Kind      string `json:"kind"`
@@ -69,13 +102,13 @@ type asked struct {
 }
 
 // mine reads the run's input, the person and the workspace it names, one the
-// app reaches as them.
+// app reaches as them; where it isn't, why is the refusal's code.
 func mine() (told, asked, string, bool) {
 	t := readTold()
 	in := asked{}
 	_ = json.Unmarshal(t.Input, &in)
 	if t.Person == nil || t.Person.ID == "" || strings.HasPrefix(t.Person.ID, "guest:") {
-		return t, in, "Log in to Leafen to see your files.", false
+		return t, in, "signIn", false
 	}
 	for _, each := range t.Workspaces {
 		if each.ID == in.Workspace {
@@ -83,9 +116,9 @@ func mine() (told, asked, string, bool) {
 		}
 	}
 	if len(t.Workspaces) == 0 {
-		return t, in, "Let File Collection read your pages first, on its own page.", false
+		return t, in, "allowFirst", false
 	}
-	return t, in, "That workspace isn't one the app reaches for you.", false
+	return t, in, "workspace", false
 }
 
 // read asks Leafen's list once, as the person; refused says Leafen doesn't
@@ -139,7 +172,7 @@ func kinds(kind string) []string {
 func workspaces() int32 {
 	t := readTold()
 	if t.Person == nil || t.Person.ID == "" || strings.HasPrefix(t.Person.ID, "guest:") {
-		return fail("Log in to Leafen to see your files.")
+		return refuse("signIn", nil)
 	}
 	answer := []map[string]string{}
 	for _, each := range t.Workspaces {
@@ -155,7 +188,7 @@ func workspaces() int32 {
 func list() int32 {
 	_, in, why, ok := mine()
 	if !ok {
-		return fail(why)
+		return refuse(why, nil)
 	}
 	var (
 		got  listed
@@ -168,10 +201,10 @@ func list() int32 {
 		got, only, err = walk(in)
 	}
 	if err != nil {
-		return fail("Your files couldn't be read: " + err.Error())
+		return unread(err)
 	}
 	if err := withTags(in.Workspace, got.Documents); err != nil {
-		return fail("The files' tags couldn't be read.")
+		return refuse("tagsUnread", nil)
 	}
 	answer := map[string]any{"files": got.Documents, "nextCursor": got.NextCursor, "actors": got.Actors}
 	if only != "" {
@@ -238,7 +271,7 @@ func tagged(in asked) (listed, error) {
 	offset := 0
 	if in.Cursor != "" {
 		if _, err := fmt.Sscanf(in.Cursor, "t%d", &offset); err != nil || offset < 0 {
-			return listed{}, fmt.Errorf("that cursor isn't one of this list's")
+			return listed{}, refusal{code: "cursor"}
 		}
 	}
 	kept := listed{Documents: []file{}, Actors: []actor{}}
@@ -265,7 +298,7 @@ func tagged(in asked) (listed, error) {
 			return listed{}, err
 		}
 		if refused {
-			return listed{}, fmt.Errorf("this Leafen can't show a tag's files yet: it comes with its next version")
+			return listed{}, refusal{code: "newer"}
 		}
 		offset += len(blocks)
 		kept.Documents = append(kept.Documents, got.Documents...)
@@ -317,14 +350,14 @@ func withTags(workspace string, files []file) error {
 func tags() int32 {
 	_, in, why, ok := mine()
 	if !ok {
-		return fail(why)
+		return refuse(why, nil)
 	}
 	counts := map[string]int{}
 	for offset := 0; offset/pageSize < walkBudget; offset += pageSize {
 		found, err := rows(`SELECT block_id, tag FROM tags WHERE workspace_id = ? ORDER BY block_id LIMIT ? OFFSET ?`,
 			in.Workspace, pageSize, offset)
 		if err != nil {
-			return fail("The tags couldn't be read.")
+			return refuse("tagsUnread", nil)
 		}
 		if len(found) == 0 {
 			break
@@ -341,7 +374,7 @@ func tags() int32 {
 		}
 		got, refused, err := read(in.Workspace, query)
 		if err != nil {
-			return fail("Your files couldn't be read: " + err.Error())
+			return unread(err)
 		}
 		if refused {
 			// A Leafen that can't say which of them the person sees: no tag is shown.
@@ -400,27 +433,27 @@ func cleanTag(raw string) (string, bool) {
 func tag() int32 {
 	t, in, why, ok := mine()
 	if !ok {
-		return fail(why)
+		return refuse(why, nil)
 	}
 	name, good := cleanTag(in.Tag)
 	if !good || in.BlockID == "" {
-		return fail(fmt.Sprintf("A tag has 1 to %d characters.", maxTag))
+		return refuse("tagLength", map[string]any{"count": maxTag})
 	}
 	if seen, err := sees(in); err != nil || !seen {
-		return fail("That file isn't one you can see.")
+		return refuse("unseen", nil)
 	}
 	count, err := rows(`SELECT count(*) FROM tags WHERE workspace_id = ? AND block_id = ?`, in.Workspace, in.BlockID)
 	if err != nil || len(count) == 0 {
-		return fail("The file's tags couldn't be read.")
+		return refuse("tagsUnread", nil)
 	}
 	var held int
 	_ = json.Unmarshal(count[0][0], &held)
 	if held >= maxTags {
-		return fail(fmt.Sprintf("A file has at most %d tags.", maxTags))
+		return refuse("tagsMax", map[string]any{"count": maxTags})
 	}
 	if err := exec(`INSERT INTO tags (workspace_id, block_id, tag, added_by, added_at) VALUES (?, ?, ?, ?, ?)
 		ON CONFLICT DO NOTHING`, in.Workspace, in.BlockID, name, t.Person.ID, time.Now().UTC().Format(time.RFC3339)); err != nil {
-		return fail("The tag wasn't kept.")
+		return refuse("notKept", nil)
 	}
 	return output(map[string]any{"ok": true, "tag": name})
 }
@@ -431,17 +464,17 @@ func tag() int32 {
 func untag() int32 {
 	_, in, why, ok := mine()
 	if !ok {
-		return fail(why)
+		return refuse(why, nil)
 	}
 	name, good := cleanTag(in.Tag)
 	if !good || in.BlockID == "" {
-		return fail("Name the tag to take off.")
+		return refuse("nameTag", nil)
 	}
 	if seen, err := sees(in); err != nil || !seen {
-		return fail("That file isn't one you can see.")
+		return refuse("unseen", nil)
 	}
 	if err := exec(`DELETE FROM tags WHERE workspace_id = ? AND block_id = ? AND tag = ?`, in.Workspace, in.BlockID, name); err != nil {
-		return fail("The tag wasn't taken off.")
+		return refuse("notTakenOff", nil)
 	}
 	return output(map[string]any{"ok": true})
 }

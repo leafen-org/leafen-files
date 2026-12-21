@@ -34,5 +34,24 @@
   "removeTag": "Remover {{tag}}",
   "files_one": "{{count}} ficheiro",
   "files_many": "{{count}} de ficheiros",
-  "files_other": "{{count}} ficheiros"
+  "files_other": "{{count}} ficheiros",
+  "refused": {
+    "signIn": "Inicie sessão no Leafen para ver os seus ficheiros.",
+    "allowFirst": "Primeiro, permita que a Coleção de ficheiros leia as suas páginas, na página da própria aplicação.",
+    "workspace": "A aplicação não consegue aceder a esse espaço de trabalho por si.",
+    "unread": "Não foi possível ler os seus ficheiros.",
+    "tagsUnread": "Não foi possível ler as etiquetas.",
+    "cursor": "Essa posição não pertence a esta lista.",
+    "newer": "Este Leafen ainda não consegue mostrar os ficheiros de uma etiqueta; isso chega com a próxima versão.",
+    "tagLength_one": "Uma etiqueta tem de 1 a {{count}} carácter.",
+    "tagLength_many": "Uma etiqueta tem de 1 a {{count}} de caracteres.",
+    "tagLength_other": "Uma etiqueta tem de 1 a {{count}} caracteres.",
+    "unseen": "Não pode ver esse ficheiro.",
+    "tagsMax_one": "Um ficheiro aceita no máximo {{count}} etiqueta.",
+    "tagsMax_many": "Um ficheiro aceita no máximo {{count}} de etiquetas.",
+    "tagsMax_other": "Um ficheiro aceita no máximo {{count}} etiquetas.",
+    "notKept": "A etiqueta não foi guardada.",
+    "nameTag": "Indique a etiqueta a remover.",
+    "notTakenOff": "A etiqueta não foi removida."
+  }
 }
