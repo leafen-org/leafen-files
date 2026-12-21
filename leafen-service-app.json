@@ -361,7 +361,7 @@
     "actions": [
       {
         "action": "list",
-        "about": "Files in a workspace the person can see, newest first: name, kind, size, its page and tags. workspace is one of the workspaces the app reaches; tag, kind (document, image, video, audio, other), page and q (words in a file's name or text, at most 200 characters) narrow it, together; cursor reads on. It refuses with {\"refused\": code, …}: workspace (not one the app reaches for the person), allowFirst (they haven't let it read their pages yet), cursor (not this list's), newer (this Leafen can't list a tag's files), unread (Leafen didn't answer; detail says why).",
+        "about": "Files in a workspace the person can see, newest first: name, kind, size, its page and tags. workspace is one of the workspaces the app reaches; tag, kind (document, image, video, audio, other), page and q (words in a file's name or text, at most 200 characters) narrow it, together; cursor reads on. It refuses with {\"refused\": code, …}: workspace (not one the app reaches for the person), allowFirst (they haven't let it read their pages yet), cursor (not this list's), unread (Leafen didn't list them; detail says why, such as q longer than 200 characters).",
         "name": {
           "en": "List files",
           "ko": "파일 보기",

@@ -122,28 +122,38 @@ func mine() (told, asked, string, bool) {
 	return t, in, "workspace", false
 }
 
-// read asks Leafen's list once, as the person; refused says Leafen doesn't
-// take what was asked (a server that can't narrow the list that way yet).
-func read(workspace string, query url.Values) (listed, bool, error) {
+// read asks Leafen's list once, as the person. What Leafen doesn't take is
+// refused as what it is: a cursor that isn't this list's, or else, in
+// Leafen's words for an agent, the words, kind or page it was narrowed by.
+func read(workspace string, query url.Values) (listed, error) {
 	query.Set("limit", fmt.Sprint(pageSize))
 	answer, err := get("/api/leafen/v1/workspaces/" + url.PathEscape(workspace) + "/documents?" + query.Encode())
 	if err != nil {
-		return listed{}, false, err
+		return listed{}, err
 	}
 	if answer.Status == 400 {
-		return listed{}, true, nil
+		if query.Has("cursor") {
+			return listed{}, refusal{code: "cursor"}
+		}
+		said := struct {
+			Message string `json:"message"`
+		}{}
+		if json.Unmarshal(answer.Body, &said) != nil || said.Message == "" {
+			said.Message = "Leafen answered 400"
+		}
+		return listed{}, refusal{code: "unread", values: map[string]any{"detail": said.Message}}
 	}
 	// A page the person can't see (one a view was set to, since unshared)
 	// holds no files for them: Leafen says no such page, as to anyone.
 	if answer.Status == 404 && query.Get("page") != "" {
-		return listed{Documents: []file{}, Actors: []actor{}}, false, nil
+		return listed{Documents: []file{}, Actors: []actor{}}, nil
 	}
 	if answer.Status != 200 {
-		return listed{}, false, fmt.Errorf("Leafen answered %d", answer.Status)
+		return listed{}, fmt.Errorf("Leafen answered %d", answer.Status)
 	}
 	got := listed{}
 	if err := json.Unmarshal(answer.Body, &got); err != nil {
-		return listed{}, false, err
+		return listed{}, err
 	}
 	if got.Documents == nil {
 		got.Documents = []file{}
@@ -151,7 +161,19 @@ func read(workspace string, query url.Values) (listed, bool, error) {
 	if got.Actors == nil {
 		got.Actors = []actor{}
 	}
-	return got, false, nil
+	return got, nil
+}
+
+// narrowed is Leafen's list narrowed as the person asks: by kind, words and page.
+func narrowed(in asked) url.Values {
+	query := url.Values{"kind": kinds(in.Kind)}
+	if in.Q != "" {
+		query.Set("q", in.Q)
+	}
+	if in.Page != "" {
+		query.Set("page", in.Page)
+	}
+	return query
 }
 
 // kinds is the list's kind for a kind the screen asks for: every kind, or
@@ -192,14 +214,18 @@ func list() int32 {
 		return refuse(why, nil)
 	}
 	var (
-		got  listed
-		only string
-		err  error
+		got listed
+		err error
 	)
 	if in.Tag != "" {
 		got, err = tagged(in)
 	} else {
-		got, only, err = walk(in)
+		// Leafen narrows the list itself, and its cursor reads on.
+		query := narrowed(in)
+		if in.Cursor != "" {
+			query.Set("cursor", in.Cursor)
+		}
+		got, err = read(in.Workspace, query)
 	}
 	if err != nil {
 		return unread(err)
@@ -207,121 +233,7 @@ func list() int32 {
 	if err := withTags(in.Workspace, got.Documents); err != nil {
 		return refuse("tagsUnread", nil)
 	}
-	answer := map[string]any{"files": got.Documents, "nextCursor": got.NextCursor, "actors": got.Actors}
-	if only != "" {
-		answer["only"] = only
-	}
-	return output(answer)
-}
-
-// walk reads the list as Leafen narrows it; where this Leafen can't narrow
-// it by kind or page, it reads documents alone, or walks the list and keeps
-// the page's files, and says so in only.
-func walk(in asked) (listed, string, error) {
-	query := url.Values{"kind": kinds(in.Kind)}
-	if in.Q != "" {
-		query.Set("q", in.Q)
-	}
-	if in.Page != "" {
-		query.Set("page", in.Page)
-	}
-	if in.Cursor != "" {
-		query.Set("cursor", in.Cursor)
-	}
-	got, refused, err := read(in.Workspace, query)
-	if err != nil || !refused {
-		return got, "", err
-	}
-	// A Leafen that lists documents alone: those, for every kind or documents.
-	if in.Kind != "" && in.Kind != "document" {
-		return listed{Documents: []file{}, Actors: []actor{}}, "documents", nil
-	}
-	query.Del("kind")
-	query.Del("page")
-	if in.Page == "" {
-		got, refused, err = read(in.Workspace, query)
-		if refused {
-			return listed{Documents: []file{}, Actors: []actor{}}, "documents", nil
-		}
-		return got, "documents", err
-	}
-	kept := listed{Documents: []file{}, Actors: []actor{}}
-	for reads := 0; reads < walkBudget; reads++ {
-		got, refused, err = read(in.Workspace, query)
-		if err != nil || refused {
-			return kept, "documents", err
-		}
-		for _, each := range got.Documents {
-			if each.PageID == in.Page {
-				kept.Documents = append(kept.Documents, each)
-			}
-		}
-		kept.Actors = append(kept.Actors, got.Actors...)
-		kept.NextCursor = got.NextCursor
-		if got.NextCursor == "" || len(kept.Documents) >= pageSize {
-			break
-		}
-		query.Set("cursor", got.NextCursor)
-	}
-	return kept, "documents", nil
-}
-
-// tagged reads the files of a tag the person can see: the tag's blocks, a
-// hundred at a time, as Leafen's list keeps those of them the person sees —
-// narrowed there by kind, page and words too, as any list is.
-func tagged(in asked) (listed, error) {
-	offset := 0
-	if in.Cursor != "" {
-		if _, err := fmt.Sscanf(in.Cursor, "t%d", &offset); err != nil || offset < 0 {
-			return listed{}, refusal{code: "cursor"}
-		}
-	}
-	kept := listed{Documents: []file{}, Actors: []actor{}}
-	for reads := 0; reads < walkBudget; reads++ {
-		blocks, err := rows(`SELECT block_id FROM tags WHERE workspace_id = ? AND tag = ? ORDER BY block_id LIMIT ? OFFSET ?`,
-			in.Workspace, in.Tag, pageSize, offset)
-		if err != nil {
-			return listed{}, err
-		}
-		if len(blocks) == 0 {
-			return kept, nil
-		}
-		query := url.Values{"kind": kinds(in.Kind)}
-		for _, row := range blocks {
-			var id string
-			_ = json.Unmarshal(row[0], &id)
-			if askable(id) {
-				query.Add("block", id)
-			}
-		}
-		if in.Q != "" {
-			query.Set("q", in.Q)
-		}
-		if in.Page != "" {
-			query.Set("page", in.Page)
-		}
-		offset += len(blocks)
-		// A list asked for no block would be every file: none is asked.
-		if query.Has("block") {
-			got, refused, err := read(in.Workspace, query)
-			if err != nil {
-				return listed{}, err
-			}
-			if refused {
-				return listed{}, refusal{code: "newer"}
-			}
-			kept.Documents = append(kept.Documents, got.Documents...)
-			kept.Actors = append(kept.Actors, got.Actors...)
-		}
-		if len(blocks) < pageSize {
-			return kept, nil
-		}
-		if len(kept.Documents) >= pageSize {
-			break
-		}
-	}
-	kept.NextCursor = fmt.Sprintf("t%d", offset)
-	return kept, nil
+	return output(map[string]any{"files": got.Documents, "nextCursor": got.NextCursor, "actors": got.Actors})
 }
 
 // withTags puts on each file the tags it has.
@@ -387,13 +299,9 @@ func tags() int32 {
 		}
 		// A list asked for no block would be every file: none is asked.
 		if query.Has("block") {
-			got, refused, err := read(in.Workspace, query)
+			got, err := read(in.Workspace, query)
 			if err != nil {
 				return unread(err)
-			}
-			if refused {
-				// A Leafen that can't say which of them the person sees: no tag is shown.
-				return output(map[string]any{"tags": []any{}, "only": "documents"})
 			}
 			for _, each := range got.Documents {
 				for _, tag := range byBlock[each.BlockID] {
@@ -417,14 +325,13 @@ func tags() int32 {
 	return output(map[string]any{"tags": answer})
 }
 
-// askable says Leafen's list can be asked for the block: one that isn't
-// blank and, without the spaces around it, as Leafen reads it, is at most
-// maxBlock bytes. A block it can't be asked for is no file anybody sees — so
-// a tag kept on one, as an earlier version could keep, shows nowhere, and
-// none is put on one.
+// askable says Leafen's list can be asked for the block as it is: one that
+// isn't blank, has no spaces around it (Leafen reads a block without them,
+// so it would answer another one) and is at most maxBlock bytes. A block it
+// can't be asked for is no file anybody sees — so a tag kept on one, as an
+// earlier version could keep, shows nowhere, and none is put on one.
 func askable(block string) bool {
-	block = strings.TrimSpace(block)
-	return block != "" && len(block) <= maxBlock
+	return block != "" && block == strings.TrimSpace(block) && len(block) <= maxBlock
 }
 
 // sees says the person sees the file's block: Leafen's list answers it for
@@ -433,8 +340,8 @@ func sees(in asked) (bool, error) {
 	if !askable(in.BlockID) {
 		return false, nil
 	}
-	got, refused, err := read(in.Workspace, url.Values{"kind": kinds(""), "block": {in.BlockID}})
-	if err != nil || refused {
+	got, err := read(in.Workspace, url.Values{"kind": kinds(""), "block": {in.BlockID}})
+	if err != nil {
 		return false, err
 	}
 	return len(got.Documents) == 1 && got.Documents[0].BlockID == in.BlockID, nil

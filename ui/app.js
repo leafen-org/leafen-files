@@ -17,7 +17,6 @@ let place = {};
 const view = { workspace: "", kind: "", tag: "", page: "", q: "", group: "", look: "list" };
 let files = [];
 let cursor = "";
-let only = "";
 let tagList = [];
 let problem = "";
 // unallowed says the person hasn't let the app read their pages: it says so in their language, and lists nothing.
@@ -122,7 +121,6 @@ async function read(fresh) {
     const answer = await run("list", { workspace: view.workspace, kind: view.kind, tag: view.tag, page: view.page, q: view.q, cursor });
     files = files.concat(answer.files);
     cursor = answer.nextCursor ?? "";
-    only = answer.only ?? "";
   } catch (error) {
     problem = say("failed", { reason: why(error) });
   }
@@ -307,7 +305,6 @@ function draw() {
     body.push(editing ? settings() : el("button", { className: "plain", textContent: `⚙ ${say("settings")}`, onclick: () => { editing = true; draw(); } }));
   }
   body.push(el("datalist", { id: "known-tags" }, tagList.map((each) => el("option", { value: each.tag }))));
-  if (only) body.push(el("p", { className: "note", textContent: say("onlyDocuments") }));
   if (unallowed) body.push(el("p", { className: "note", textContent: blockMode ? say("unallowed") : say("unallowedHere") }));
   if (problem) body.push(el("p", { className: "error", textContent: problem }));
   // Refused or not let read, it has no files to say there are none of.
