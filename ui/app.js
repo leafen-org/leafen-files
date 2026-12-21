@@ -5,6 +5,8 @@
 import { context, fileURL, on, openPage, resize, run, setProps, words } from "./leafen.js";
 
 const kinds = ["", "document", "image", "video", "audio", "other"];
+// searchMost is the most characters Leafen's list searches for.
+const searchMost = 200;
 const documentKinds = new Set(["docx", "xlsx", "pptx", "pdf", "hwp", "hwpx"]);
 
 const app = document.getElementById("app");
@@ -264,7 +266,7 @@ function controls() {
   const kindButtons = kinds.map((kind) => el("button", { className: view.kind === kind ? "on" : "", textContent: say(kind || "all"),
     onclick: () => { view.kind = kind; read(true); } }));
   return el("div", { className: "bar" },
-    el("input", { type: "search", placeholder: say("search"), value: view.q,
+    el("input", { type: "search", placeholder: say("search"), value: view.q, maxLength: searchMost,
       onkeydown: (event) => { if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) { view.q = event.target.value.trim(); read(true); } } }),
     kindButtons,
     choosing({ ariaLabel: say("tagName"), onchange: (event) => { view.tag = event.target.value; read(true); } }, view.tag,

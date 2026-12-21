@@ -266,7 +266,8 @@ func walk(in asked) (listed, string, error) {
 }
 
 // tagged reads the files of a tag the person can see: the tag's blocks, a
-// hundred at a time, as Leafen's list keeps those of them the person sees.
+// hundred at a time, as Leafen's list keeps those of them the person sees —
+// narrowed there by kind, page and words too, as any list is.
 func tagged(in asked) (listed, error) {
 	offset := 0
 	if in.Cursor != "" {
@@ -289,6 +290,9 @@ func tagged(in asked) (listed, error) {
 			var id string
 			_ = json.Unmarshal(row[0], &id)
 			query.Add("block", id)
+		}
+		if in.Q != "" {
+			query.Set("q", in.Q)
 		}
 		if in.Page != "" {
 			query.Set("page", in.Page)

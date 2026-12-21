@@ -55,9 +55,10 @@ signing key the manifest names): the package, signed, and its `SHA256SUMS`.
 
 The worker (`worker/main.go`) asks Leafen's list of a workspace's files as the
 person (`GET /api/leafen/v1/workspaces/{id}/documents`), a hundred at a time,
-narrowed by kind, page or the files of a tag. The app keeps tags alone, by
-the file's block, in its own data (`data/1.sql`) — never a file's or a page's
-name — so what it shows always comes from what the person can see now. The
+narrowed by kind, page, words or the files of a tag, any of them together.
+The app keeps tags alone, by the file's block, in its own data (`data/1.sql`)
+— never a file's or a page's name — so what it shows always comes from what
+the person can see now. The
 screen (`ui/app.js`) is the app's page and, in a page, its block; it shows a
 picture's 512-pixel copy through the SDK's `fileURL`, which Leafen reads as
 the person looking, the way they would download it. Its words are in
