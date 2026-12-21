@@ -32,6 +32,9 @@
   "unallowed": "Erlaube der Dateisammlung zuerst auf ihrer eigenen Seite, deine Seiten zu lesen – dann erscheinen deine Dateien hier.",
   "unallowedHere": "Erlaube der Dateisammlung, deine Seiten zu lesen, dann erscheinen deine Dateien hier.",
   "removeTag": "{{tag}} entfernen",
+  "moreTags_one": "{{count}} weiteren Tag anzeigen",
+  "moreTags_other": "{{count}} weitere Tags anzeigen",
+  "fewerTags": "Weniger Tags anzeigen",
   "files_one": "{{count}} Datei",
   "files_other": "{{count}} Dateien",
   "refused": {

@@ -32,6 +32,9 @@
   "unallowed": "Əvvəlcə tətbiqin öz səhifəsində Fayl kolleksiyasına səhifələrinizi oxumağa icazə verin: sonra fayllarınız burada görünəcək.",
   "unallowedHere": "Fayl kolleksiyasına səhifələrinizi oxumağa icazə verin, fayllarınız burada görünəcək.",
   "removeTag": "{{tag}} teqini sil",
+  "moreTags_one": "Daha {{count}} teq göstər",
+  "moreTags_other": "Daha {{count}} teq göstər",
+  "fewerTags": "Daha az teq göstər",
   "files_one": "{{count}} fayl",
   "files_other": "{{count}} fayl",
   "refused": {

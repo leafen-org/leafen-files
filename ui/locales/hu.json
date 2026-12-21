@@ -32,6 +32,9 @@
   "unallowed": "Először a Fájlgyűjtemény saját oldalán engedélyezd, hogy olvassa az oldalaidat: utána itt jelennek meg a fájljaid.",
   "unallowedHere": "Engedélyezd a Fájlgyűjteménynek, hogy olvassa az oldalaidat, és itt megjelennek a fájljaid.",
   "removeTag": "{{tag}} eltávolítása",
+  "moreTags_one": "További {{count}} címke megjelenítése",
+  "moreTags_other": "További {{count}} címke megjelenítése",
+  "fewerTags": "Kevesebb címke megjelenítése",
   "files_one": "{{count}} fájl",
   "files_other": "{{count}} fájl",
   "refused": {

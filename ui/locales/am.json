@@ -32,6 +32,9 @@
   "unallowed": "መጀመሪያ በመተግበሪያው የራሱ ገጽ ላይ የፋይል ስብስብ ገጾችዎን እንዲያነብ ይፍቀዱ፦ ከዚያ ፋይሎችዎ እዚህ ይታያሉ።",
   "unallowedHere": "የፋይል ስብስብ ገጾችዎን እንዲያነብ ይፍቀዱ፣ ፋይሎችዎም እዚህ ይታያሉ።",
   "removeTag": "{{tag}}ን ያስወግዱ",
+  "moreTags_one": "ተጨማሪ {{count}} መለያ አሳይ",
+  "moreTags_other": "ተጨማሪ {{count}} መለያዎችን አሳይ",
+  "fewerTags": "ያነሱ መለያዎችን አሳይ",
   "files_one": "{{count}} ፋይል",
   "files_other": "{{count}} ፋይሎች",
   "refused": {

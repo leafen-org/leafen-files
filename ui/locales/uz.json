@@ -32,6 +32,9 @@
   "unallowed": "Avval ilovaning o‘z sahifasida Fayllar to‘plamiga sahifalaringizni o‘qishga ruxsat bering: shundan so‘ng fayllaringiz shu yerda ko‘rinadi.",
   "unallowedHere": "Fayllar to‘plamiga sahifalaringizni o‘qishga ruxsat bering, shunda fayllaringiz shu yerda ko‘rinadi.",
   "removeTag": "{{tag}} tegini olib tashlash",
+  "moreTags_one": "Yana {{count}} ta tegni ko‘rsatish",
+  "moreTags_other": "Yana {{count}} ta tegni ko‘rsatish",
+  "fewerTags": "Kamroq teg ko‘rsatish",
   "files_one": "{{count}} ta fayl",
   "files_other": "{{count}} ta fayl",
   "refused": {

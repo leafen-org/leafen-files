@@ -32,6 +32,8 @@
   "unallowed": "まずファイルコレクションのページで、ページの読み取りを許可してください。許可すると、ここにファイルが表示されます。",
   "unallowedHere": "ファイルコレクションにページの読み取りを許可すると、ここにファイルが表示されます。",
   "removeTag": "{{tag}}を外す",
+  "moreTags_other": "タグをあと{{count}}個表示",
+  "fewerTags": "タグを折りたたむ",
   "files_other": "ファイル{{count}}件",
   "refused": {
     "signIn": "ファイルを見るにはLeafenにログインしてください。",

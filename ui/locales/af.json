@@ -32,6 +32,9 @@
   "unallowed": "Laat Lêerversameling eers toe om jou bladsye te lees, op sy eie bladsy: dan verskyn jou lêers hier.",
   "unallowedHere": "Laat Lêerversameling toe om jou bladsye te lees, en jou lêers verskyn hier.",
   "removeTag": "Haal {{tag}} af",
+  "moreTags_one": "Wys nog {{count}} etiket",
+  "moreTags_other": "Wys nog {{count}} etikette",
+  "fewerTags": "Wys minder etikette",
   "files_one": "{{count}} lêer",
   "files_other": "{{count}} lêers",
   "refused": {

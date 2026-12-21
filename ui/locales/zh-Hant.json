@@ -32,6 +32,8 @@
   "unallowed": "請先在檔案合集自己的頁面上允許它讀取你的頁面，之後你的檔案就會顯示在這裡。",
   "unallowedHere": "允許檔案合集讀取你的頁面後，你的檔案就會顯示在這裡。",
   "removeTag": "移除 {{tag}}",
+  "moreTags_other": "再顯示 {{count}} 個標籤",
+  "fewerTags": "收合標籤",
   "files_other": "{{count}} 個檔案",
   "refused": {
     "signIn": "登入 Leafen 即可查看你的檔案。",

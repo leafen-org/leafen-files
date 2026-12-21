@@ -32,6 +32,9 @@
   "unallowed": "Kwanza ruhusu Mkusanyiko wa Faili usome kurasa zako, kwenye ukurasa wake wenyewe: kisha faili zako zitaonekana hapa.",
   "unallowedHere": "Ruhusu Mkusanyiko wa Faili usome kurasa zako, na faili zako zitaonekana hapa.",
   "removeTag": "Ondoa {{tag}}",
+  "moreTags_one": "Onyesha lebo {{count}} zaidi",
+  "moreTags_other": "Onyesha lebo {{count}} zaidi",
+  "fewerTags": "Onyesha lebo chache",
   "files_one": "faili {{count}}",
   "files_other": "faili {{count}}",
   "refused": {

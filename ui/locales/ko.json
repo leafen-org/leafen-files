@@ -32,6 +32,8 @@
   "unallowed": "먼저 파일 모음 앱의 페이지에서 내 페이지를 읽도록 허용하세요. 그러면 여기에 내 파일이 보입니다.",
   "unallowedHere": "파일 모음 앱이 내 페이지를 읽도록 허용하면 여기에 내 파일이 보입니다.",
   "removeTag": "{{tag}} 떼기",
+  "moreTags_other": "태그 {{count}}개 더 보기",
+  "fewerTags": "태그 접기",
   "files_other": "파일 {{count}}개",
   "refused": {
     "signIn": "내 파일을 보려면 리펜에 로그인하세요.",

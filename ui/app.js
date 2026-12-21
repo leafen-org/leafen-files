@@ -25,6 +25,10 @@ let reading = false;
 let begun = false;
 let editing = false;
 let adding = "";
+// opened are the files, by block, whose tags all show, each with its ×; the others show their first and "+n".
+const opened = new Set();
+// refocus names the control the next drawing gives the keys to: the "+n" or "fewer" of the file just pressed.
+let refocus = "";
 
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -70,7 +74,7 @@ async function read(fresh) {
   begun = true;
   if (!view.workspace || reading || unallowed) { draw(); return; }
   reading = true;
-  if (fresh) { files = []; cursor = ""; problem = ""; }
+  if (fresh) { files = []; cursor = ""; problem = ""; opened.clear(); }
   draw();
   try {
     const answer = await run("list", { workspace: view.workspace, kind: view.kind, tag: view.tag, page: view.page, q: view.q, cursor });
@@ -123,13 +127,37 @@ function typing(file) {
   return box;
 }
 
+/** A control the drawing just made, given the keys if it is the one named to have them. */
+function keyed(node, name) {
+  if (refocus === name) { refocus = ""; setTimeout(() => node.focus()); }
+  return node;
+}
+
+/**
+ * A file's tags: its first and "+n" for the others, which pointing names and a press shows — all of them, each
+ * with its ×, on a line of their own under the name — so however many tags a file has, its name keeps its line.
+ * Adding a tag shows them all too, the new one among them.
+ */
 function tagsOf(file) {
-  return el("span", { className: "tags" },
-    file.tags.map((tag) => el("span", { className: "tag" }, own(tag),
+  const many = file.tags.length > 1;
+  const open = many && opened.has(file.blockId);
+  const shown = many && !open ? file.tags.slice(0, 1) : file.tags;
+  const hidden = file.tags.length - shown.length;
+  const show = (all) => {
+    if (all) opened.add(file.blockId); else opened.delete(file.blockId);
+    refocus = `${all ? "fewer" : "more"} ${file.blockId}`;
+    draw();
+  };
+  return el("span", { className: open ? "tags open" : "tags" },
+    shown.map((tag) => el("span", { className: "tag" }, own(tag),
       el("button", { title: say("removeTag", { tag }), ariaLabel: say("removeTag", { tag }), textContent: "×", onclick: () => changeTag(file, tag, false) }))),
+    hidden > 0 && keyed(el("button", { className: "tag more", textContent: `+${hidden}`, title: file.tags.join("\n"),
+      ariaLabel: say("moreTags", { count: hidden }), onclick: () => show(true) }), `more ${file.blockId}`),
     adding === file.blockId
       ? typing(file)
-      : el("button", { className: "plain", textContent: "+", title: say("addTag"), ariaLabel: say("addTag"), onclick: () => { adding = file.blockId; draw(); } }));
+      : el("button", { className: "plain", textContent: "+", title: say("addTag"), ariaLabel: say("addTag"),
+        onclick: () => { adding = file.blockId; opened.add(file.blockId); draw(); } }),
+    open && keyed(el("button", { className: "plain", textContent: say("fewerTags"), onclick: () => show(false) }), `fewer ${file.blockId}`));
 }
 
 function where(file) {

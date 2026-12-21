@@ -32,6 +32,9 @@
   "unallowed": "Sta Bestandsverzameling eerst toe je pagina's te lezen, op de eigen pagina van de app: daarna verschijnen je bestanden hier.",
   "unallowedHere": "Sta Bestandsverzameling toe je pagina's te lezen, dan verschijnen je bestanden hier.",
   "removeTag": "{{tag}} verwijderen",
+  "moreTags_one": "Nog {{count}} tag tonen",
+  "moreTags_other": "Nog {{count}} tags tonen",
+  "fewerTags": "Minder tags tonen",
   "files_one": "{{count}} bestand",
   "files_other": "{{count}} bestanden",
   "refused": {

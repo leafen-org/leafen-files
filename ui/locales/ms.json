@@ -32,6 +32,8 @@
   "unallowed": "Benarkan Koleksi Fail membaca halaman anda dahulu, di halamannya sendiri: kemudian fail anda akan dipaparkan di sini.",
   "unallowedHere": "Benarkan Koleksi Fail membaca halaman anda, dan fail anda akan dipaparkan di sini.",
   "removeTag": "Tanggalkan {{tag}}",
+  "moreTags_other": "Tunjukkan {{count}} lagi tag",
+  "fewerTags": "Tunjukkan kurang tag",
   "files_other": "{{count}} fail",
   "refused": {
     "signIn": "Log masuk ke Leafen untuk melihat fail anda.",

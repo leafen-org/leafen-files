@@ -32,6 +32,9 @@
   "unallowed": "Payagan muna ang Koleksyon ng File na basahin ang mga page mo, sa sarili nitong page: pagkatapos ay lalabas dito ang mga file mo.",
   "unallowedHere": "Payagan ang Koleksyon ng File na basahin ang mga page mo, at lalabas dito ang mga file mo.",
   "removeTag": "Alisin ang {{tag}}",
+  "moreTags_one": "Ipakita ang {{count}} pang tag",
+  "moreTags_other": "Ipakita ang {{count}} pang tag",
+  "fewerTags": "Ipakita ang mas kaunting tag",
   "files_one": "{{count}} file",
   "files_other": "{{count}} na file",
   "refused": {

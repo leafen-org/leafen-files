@@ -32,6 +32,9 @@
   "unallowed": "Salli ensin Tiedostokokoelman lukea sivujasi sen omalla sivulla: sen jälkeen tiedostosi näkyvät tässä.",
   "unallowedHere": "Salli Tiedostokokoelman lukea sivujasi, niin tiedostosi näkyvät tässä.",
   "removeTag": "Poista {{tag}}",
+  "moreTags_one": "Näytä {{count}} tagi lisää",
+  "moreTags_other": "Näytä {{count}} tagia lisää",
+  "fewerTags": "Näytä vähemmän tageja",
   "files_one": "{{count}} tiedosto",
   "files_other": "{{count}} tiedostoa",
   "refused": {

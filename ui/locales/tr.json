@@ -32,6 +32,9 @@
   "unallowed": "Önce uygulamanın kendi sayfasında Dosya Koleksiyonu'nun sayfalarınızı okumasına izin verin: ardından dosyalarınız burada görünür.",
   "unallowedHere": "Dosya Koleksiyonu'nun sayfalarınızı okumasına izin verin, dosyalarınız burada görünsün.",
   "removeTag": "{{tag}} etiketini kaldır",
+  "moreTags_one": "{{count}} etiket daha göster",
+  "moreTags_other": "{{count}} etiket daha göster",
+  "fewerTags": "Daha az etiket göster",
   "files_one": "{{count}} dosya",
   "files_other": "{{count}} dosya",
   "refused": {

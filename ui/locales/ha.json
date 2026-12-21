@@ -32,6 +32,9 @@
   "unallowed": "Da farko ka bar Tarin Fayiloli ya karanta shafukanka, a shafinsa na kansa: sannan fayilolinka za su bayyana a nan.",
   "unallowedHere": "Ka bar Tarin Fayiloli ya karanta shafukanka, kuma fayilolinka za su bayyana a nan.",
   "removeTag": "Cire {{tag}}",
+  "moreTags_one": "Nuna ƙarin alama {{count}}",
+  "moreTags_other": "Nuna ƙarin alamomi {{count}}",
+  "fewerTags": "Nuna alamomi kaɗan",
   "files_one": "fayil {{count}}",
   "files_other": "fayiloli {{count}}",
   "refused": {

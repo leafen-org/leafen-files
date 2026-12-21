@@ -20,7 +20,8 @@ input, select { font: inherit; color: inherit; background: transparent; border: 
 .error { color: var(--bad); }
 .group { margin: 14px 0 4px; font-size: 12px; font-weight: 600; color: var(--soft); text-transform: none; }
 .files { border-top: 1px solid var(--line); }
-.file { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+/* A line's tags take at most a third of it (200px at least), so the name keeps its place however many there are. */
+.file { display: grid; grid-template-columns: 28px minmax(0, 1fr) fit-content(max(200px, 33%)); gap: 8px; align-items: center; padding: 7px 4px; border-bottom: 1px solid var(--line); }
 .file:hover { background: var(--hover); }
 .glyph { width: 24px; height: 24px; border-radius: 4px; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; }
 .glyph.document { background: #2383e2; } .glyph.image { background: #0f7b6c; } .glyph.video { background: #9065b0; }
@@ -28,9 +29,14 @@ input, select { font: inherit; color: inherit; background: transparent; border: 
 .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .meta { color: var(--soft); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .meta a { color: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); }
-.tags { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
-.tag { background: var(--chip); border-radius: 4px; padding: 1px 6px; font-size: 12px; white-space: nowrap; }
-.tag button { border: 0; padding: 0; padding-inline-start: 4px; color: var(--soft); background: transparent; }
+/* A file's first tag and "+n" stay on one line, the tag cut short if it must; all of them wrap under the name. */
+.tags { display: flex; gap: 4px; flex-wrap: nowrap; justify-content: flex-end; align-items: center; min-width: 0; }
+.tags.open { flex-wrap: wrap; }
+.file .tags.open { grid-column: 2 / -1; justify-content: flex-start; }
+.tags > button, .tags > input { flex: none; }
+.tag { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; border: 0; background: var(--chip); color: inherit; border-radius: 4px; padding: 1px 6px; font-size: 12px; white-space: nowrap; }
+.tag bdi { overflow: hidden; text-overflow: ellipsis; }
+.tag button { flex: none; border: 0; padding: 0; padding-inline-start: 4px; color: var(--soft); background: transparent; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .tile { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .tile .glyph { width: 100%; height: 120px; font-size: 16px; border-radius: 6px; }

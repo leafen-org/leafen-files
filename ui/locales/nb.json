@@ -32,6 +32,9 @@
   "unallowed": "La først Filsamling lese sidene dine, på appens egen side: Da vises filene dine her.",
   "unallowedHere": "La Filsamling lese sidene dine, så vises filene dine her.",
   "removeTag": "Fjern {{tag}}",
+  "moreTags_one": "Vis {{count}} tagg til",
+  "moreTags_other": "Vis {{count}} tagger til",
+  "fewerTags": "Vis færre tagger",
   "files_one": "{{count}} fil",
   "files_other": "{{count}} filer",
   "refused": {

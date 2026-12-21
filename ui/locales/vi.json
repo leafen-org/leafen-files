@@ -32,6 +32,8 @@
   "unallowed": "Trước tiên, hãy cho phép Bộ sưu tập tệp đọc các trang của bạn, ngay trên trang riêng của nó: sau đó các tệp của bạn sẽ hiện ở đây.",
   "unallowedHere": "Hãy cho phép Bộ sưu tập tệp đọc các trang của bạn, các tệp của bạn sẽ hiện ở đây.",
   "removeTag": "Gỡ {{tag}}",
+  "moreTags_other": "Xem thêm {{count}} thẻ",
+  "fewerTags": "Thu gọn thẻ",
   "files_other": "{{count}} tệp",
   "refused": {
     "signIn": "Đăng nhập Leafen để xem các tệp của bạn.",

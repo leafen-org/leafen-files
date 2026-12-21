@@ -32,6 +32,8 @@
   "unallowed": "Izinkan Koleksi File membaca halaman Anda terlebih dahulu, di halamannya sendiri: setelah itu file Anda akan muncul di sini.",
   "unallowedHere": "Izinkan Koleksi File membaca halaman Anda, dan file Anda akan muncul di sini.",
   "removeTag": "Lepaskan {{tag}}",
+  "moreTags_other": "Tampilkan {{count}} tag lagi",
+  "fewerTags": "Tampilkan lebih sedikit tag",
   "files_other": "{{count}} file",
   "refused": {
     "signIn": "Masuk ke Leafen untuk melihat file Anda.",

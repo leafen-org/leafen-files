@@ -34,9 +34,11 @@ changes no page and reaches nothing outside Leafen.
   files, to a tag or to a page, group them by tag, kind or page, and see them as
   a list or a grid. A file's page opens from its line. Pictures show as small
   previews, and a film as its still where its page has one.
-- **Tags**: press + on a file to tag it, × to take a tag off. Tags are the
-  workspace's: anyone who can see a file sees and changes its tags, and nobody
-  sees a tag on a file they can't see.
+- **Tags**: press + on a file to tag it, × to take a tag off. A file with more
+  than one tag shows its first and +n for the rest, so its name keeps its line:
+  point at +n to read them all, press it to see them all, each with its ×.
+  Tags are the workspace's: anyone who can see a file sees and changes its
+  tags, and nobody sees a tag on a file they can't see.
 - **On a page**: type `/Files view` in a page. One who may edit the page sets
   what the view shows — a kind, a tag, this page's files only, a grouping, list
   or grid — under ⚙; everyone who opens the page sees it with the files they
