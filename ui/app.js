@@ -132,7 +132,7 @@ async function read(fresh) {
 
 async function changeTag(file, tag, add) {
   try {
-    await run(add ? "tag" : "untag", { workspace: view.workspace, blockId: file.blockId, pageId: file.pageId, tag });
+    await run(add ? "tag" : "untag", { workspace: view.workspace, blockId: file.blockId, tag });
     const kept = new Set(file.tags);
     if (add) kept.add(tag.trim().replace(/\s+/g, " ")); else kept.delete(tag);
     file.tags = [...kept].sort();

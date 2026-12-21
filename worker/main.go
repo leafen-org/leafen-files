@@ -24,6 +24,8 @@ const (
 	walkBudget = 20
 	maxTag     = 40
 	maxTags    = 20
+	// maxBlock is the longest block, in bytes, Leafen's list is asked for.
+	maxBlock = 512
 )
 
 // documentKinds are the kinds Leafen names documents by.
@@ -98,7 +100,6 @@ type asked struct {
 	Q         string `json:"q"`
 	Cursor    string `json:"cursor"`
 	BlockID   string `json:"blockId"`
-	PageID    string `json:"pageId"`
 }
 
 // mine reads the run's input, the person and the workspace it names, one the
@@ -406,20 +407,17 @@ func tags() int32 {
 }
 
 // sees says the person sees the file's block: Leafen's list answers it for
-// them, or, where this Leafen can't be asked for one block, its page opens.
+// them, and nothing else does. A block that is no block — none, or longer
+// than Leafen's list is asked for — isn't asked: nobody sees it.
 func sees(in asked) (bool, error) {
-	got, refused, err := read(in.Workspace, url.Values{"kind": kinds(""), "block": {in.BlockID}})
-	if err != nil {
-		return false, err
-	}
-	if !refused {
-		return len(got.Documents) == 1 && got.Documents[0].BlockID == in.BlockID, nil
-	}
-	if in.PageID == "" {
+	if in.BlockID == "" || len(in.BlockID) > maxBlock {
 		return false, nil
 	}
-	answer, err := get("/api/leafen/v1/pages/" + url.PathEscape(in.PageID))
-	return err == nil && answer.Status == 200, err
+	got, refused, err := read(in.Workspace, url.Values{"kind": kinds(""), "block": {in.BlockID}})
+	if err != nil || refused {
+		return false, err
+	}
+	return len(got.Documents) == 1 && got.Documents[0].BlockID == in.BlockID, nil
 }
 
 // cleanTag is a tag as kept: its words on one line, 1 to 40 characters.
@@ -440,7 +438,7 @@ func tag() int32 {
 		return refuse(why, nil)
 	}
 	name, good := cleanTag(in.Tag)
-	if !good || in.BlockID == "" {
+	if !good {
 		return refuse("tagLength", map[string]any{"count": maxTag})
 	}
 	if seen, err := sees(in); err != nil || !seen {
@@ -471,7 +469,7 @@ func untag() int32 {
 		return refuse(why, nil)
 	}
 	name, good := cleanTag(in.Tag)
-	if !good || in.BlockID == "" {
+	if !good {
 		return refuse("nameTag", nil)
 	}
 	if seen, err := sees(in); err != nil || !seen {
