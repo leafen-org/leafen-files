@@ -290,7 +290,9 @@ func tagged(in asked) (listed, error) {
 		for _, row := range blocks {
 			var id string
 			_ = json.Unmarshal(row[0], &id)
-			query.Add("block", id)
+			if askable(id) {
+				query.Add("block", id)
+			}
 		}
 		if in.Q != "" {
 			query.Set("q", in.Q)
@@ -298,16 +300,19 @@ func tagged(in asked) (listed, error) {
 		if in.Page != "" {
 			query.Set("page", in.Page)
 		}
-		got, refused, err := read(in.Workspace, query)
-		if err != nil {
-			return listed{}, err
-		}
-		if refused {
-			return listed{}, refusal{code: "newer"}
-		}
 		offset += len(blocks)
-		kept.Documents = append(kept.Documents, got.Documents...)
-		kept.Actors = append(kept.Actors, got.Actors...)
+		// A list asked for no block would be every file: none is asked.
+		if query.Has("block") {
+			got, refused, err := read(in.Workspace, query)
+			if err != nil {
+				return listed{}, err
+			}
+			if refused {
+				return listed{}, refusal{code: "newer"}
+			}
+			kept.Documents = append(kept.Documents, got.Documents...)
+			kept.Actors = append(kept.Actors, got.Actors...)
+		}
 		if len(blocks) < pageSize {
 			return kept, nil
 		}
@@ -372,22 +377,28 @@ func tags() int32 {
 			var block, tag string
 			_ = json.Unmarshal(row[0], &block)
 			_ = json.Unmarshal(row[1], &tag)
+			if !askable(block) {
+				continue
+			}
 			if _, held := byBlock[block]; !held {
 				query.Add("block", block)
 			}
 			byBlock[block] = append(byBlock[block], tag)
 		}
-		got, refused, err := read(in.Workspace, query)
-		if err != nil {
-			return unread(err)
-		}
-		if refused {
-			// A Leafen that can't say which of them the person sees: no tag is shown.
-			return output(map[string]any{"tags": []any{}, "only": "documents"})
-		}
-		for _, each := range got.Documents {
-			for _, tag := range byBlock[each.BlockID] {
-				counts[tag]++
+		// A list asked for no block would be every file: none is asked.
+		if query.Has("block") {
+			got, refused, err := read(in.Workspace, query)
+			if err != nil {
+				return unread(err)
+			}
+			if refused {
+				// A Leafen that can't say which of them the person sees: no tag is shown.
+				return output(map[string]any{"tags": []any{}, "only": "documents"})
+			}
+			for _, each := range got.Documents {
+				for _, tag := range byBlock[each.BlockID] {
+					counts[tag]++
+				}
 			}
 		}
 		if len(found) < pageSize {
@@ -406,11 +417,20 @@ func tags() int32 {
 	return output(map[string]any{"tags": answer})
 }
 
+// askable says Leafen's list can be asked for the block: one that isn't
+// blank and, without the spaces around it, as Leafen reads it, is at most
+// maxBlock bytes. A block it can't be asked for is no file anybody sees — so
+// a tag kept on one, as an earlier version could keep, shows nowhere, and
+// none is put on one.
+func askable(block string) bool {
+	block = strings.TrimSpace(block)
+	return block != "" && len(block) <= maxBlock
+}
+
 // sees says the person sees the file's block: Leafen's list answers it for
-// them, and nothing else does. A block that is no block — none, or longer
-// than Leafen's list is asked for — isn't asked: nobody sees it.
+// them, and nothing else does.
 func sees(in asked) (bool, error) {
-	if in.BlockID == "" || len(in.BlockID) > maxBlock {
+	if !askable(in.BlockID) {
 		return false, nil
 	}
 	got, refused, err := read(in.Workspace, url.Values{"kind": kinds(""), "block": {in.BlockID}})
