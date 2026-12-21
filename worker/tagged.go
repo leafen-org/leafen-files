@@ -12,8 +12,10 @@ import (
 
 const (
 	// tagWhole is the most files of a tag read all at once and put in order
-	// here; a tag on more is read along Leafen's own list.
-	tagWhole = walkBudget * pageSize
+	// here, each list of them taking a read of every hundred; a tag on more
+	// is read along Leafen's own list, which takes fewer where a tag is on
+	// so many.
+	tagWhole = 1000
 	// dataRows is how many rows one read of the app's data answers at most.
 	dataRows = 1000
 )
