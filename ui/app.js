@@ -76,7 +76,20 @@ function kindOf(file) {
   return ["image", "video", "audio"].includes(type) ? type : "other";
 }
 
-const glyphText = { document: "DOC", image: "IMG", video: "VID", audio: "AUD", other: "FILE" };
+// A kind's mark is a line drawing, not letters: it says the same in every language, and it fits its box at any
+// size — the line's small square and the tile's wide one alike. The box's color tells the kinds apart as well.
+const marks = {
+  document: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M3 17l5-5 4 4 3-3 6 6"/>',
+  video: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>',
+  audio: '<path d="M9 17V5l10-2v12"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="15" r="2"/>',
+  other: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
+};
+const drawing = document.createElement("template");
+const markOf = (kind) => {
+  drawing.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${marks[kind]}</svg>`;
+  return drawing.content.firstChild;
+};
 const sized = (bytes) => bytes < 1024 ? `${bytes} B` : bytes < 1048576 ? `${(bytes / 1024).toFixed(0)} KB` : `${(bytes / 1048576).toFixed(1)} MB`;
 const dated = (when) => { try { return new Date(when).toLocaleDateString(place.language || undefined); } catch { return ""; } };
 
@@ -207,17 +220,18 @@ const waiting = new IntersectionObserver((seen) => {
 }, { rootMargin: "200px" });
 
 /**
- * A file's glyph, or its picture: an image's 512-pixel copy, a film's still,
- * read as the person once the glyph comes into view.
+ * A file's glyph — its kind's mark — or its picture: an image's 512-pixel
+ * copy, a film's still, read as the person once the glyph comes into view.
  */
 function glyph(file, kind) {
-  const mark = el("span", { className: `glyph ${kind}`, textContent: glyphText[kind] });
+  // Its kind is said in its person's words, as the kind's own button says it.
+  const mark = el("span", { className: `glyph ${kind}`, role: "img", ariaLabel: say(kind) }, markOf(kind));
   if ((kind !== "image" && kind !== "video") || !file.fileId || pictures.get(file.fileId) === null) return mark;
   const show = (address) => {
     const picture = el("img", { alt: "", src: address, onerror: () => {
       pictures.set(file.fileId, null);
       mark.classList.remove("shown");
-      mark.textContent = glyphText[kind];
+      mark.replaceChildren(markOf(kind));
     } });
     mark.classList.add("shown");
     mark.replaceChildren(picture);
