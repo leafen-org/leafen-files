@@ -136,12 +136,14 @@ func read(workspace string, query url.Values) (listed, error) {
 			return listed{}, refusal{code: "cursor"}
 		}
 		said := struct {
-			Message string `json:"message"`
+			Error struct {
+				Message string `json:"message"`
+			} `json:"error"`
 		}{}
-		if json.Unmarshal(answer.Body, &said) != nil || said.Message == "" {
-			said.Message = "Leafen answered 400"
+		if json.Unmarshal(answer.Body, &said) != nil || said.Error.Message == "" {
+			said.Error.Message = "Leafen answered 400"
 		}
-		return listed{}, refusal{code: "unread", values: map[string]any{"detail": said.Message}}
+		return listed{}, refusal{code: "unread", values: map[string]any{"detail": said.Error.Message}}
 	}
 	// A page the person can't see (one a view was set to, since unshared)
 	// holds no files for them: Leafen says no such page, as to anyone.
