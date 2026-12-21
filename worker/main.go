@@ -22,6 +22,10 @@ const (
 	// walkBudget bounds the reads of one run where Leafen can't narrow the
 	// list itself, so a run ends within its time; a cursor reads on.
 	walkBudget = 20
+	// countReads bounds the reads of one run of tags, each of a hundred
+	// tagged files, so a run ends well within its time on a slow server too;
+	// its cursor counts on.
+	countReads = 10
 	maxTag     = 40
 	maxTags    = 20
 	// maxBlock is the longest block, in bytes, Leafen's list is asked for.
@@ -268,7 +272,12 @@ func withTags(workspace string, files []file) error {
 }
 
 // tags answers the tags of the workspace on files the person can see, with
-// how many of those files each is on, for choosing one.
+// how many of those files each is on, for choosing one. It counts the tagged
+// blocks in their order, a hundred a read — each with all its tags — for
+// countReads reads; where blocks are left, nextCursor is the last block it
+// counted, and asked with that cursor it counts on from the next. Each block
+// is counted in one run alone, so the counts of every run, added up, are
+// each tag's.
 //
 //go:wasmexport tags
 func tags() int32 {
@@ -276,31 +285,29 @@ func tags() int32 {
 	if !ok {
 		return refuse(why, nil)
 	}
-	counts := map[string]int{}
-	for offset := 0; offset/pageSize < walkBudget; offset += pageSize {
-		found, err := rows(`SELECT block_id, tag FROM tags WHERE workspace_id = ? ORDER BY block_id LIMIT ? OFFSET ?`,
-			in.Workspace, pageSize, offset)
+	counts, after := map[string]int{}, in.Cursor
+	for reads := 0; reads < countReads; reads++ {
+		// Blocks longer than any Leafen names are left in the data, uncounted.
+		found, err := rows(`SELECT block_id, json_group_array(tag) FROM tags WHERE workspace_id = ? AND block_id > ?
+			AND length(CAST(block_id AS BLOB)) <= ? GROUP BY block_id ORDER BY block_id LIMIT ?`,
+			in.Workspace, after, maxBlock, pageSize)
 		if err != nil {
 			return refuse("tagsUnread", nil)
 		}
-		if len(found) == 0 {
-			break
-		}
 		byBlock, query := map[string][]string{}, url.Values{"kind": kinds("")}
 		for _, row := range found {
-			var block, tag string
+			var block string
 			_ = json.Unmarshal(row[0], &block)
-			_ = json.Unmarshal(row[1], &tag)
-			if !askable(block) {
-				continue
-			}
-			if _, held := byBlock[block]; !held {
+			after = block
+			if names, good := heldTags(row[1]); good && askable(block) {
+				byBlock[block] = names
 				query.Add("block", block)
 			}
-			byBlock[block] = append(byBlock[block], tag)
 		}
-		// A list asked for no block would be every file: none is asked.
-		if query.Has("block") {
+		// A list asked for no block would be every file: none is asked. A
+		// read of a hundred blocks answers them all; should one end early,
+		// it reads on from where it ended.
+		for more, step := query.Has("block"), 0; more && step < walkBudget; step++ {
 			got, err := read(in.Workspace, query)
 			if err != nil {
 				return unread(err)
@@ -309,9 +316,13 @@ func tags() int32 {
 				for _, tag := range byBlock[each.BlockID] {
 					counts[tag]++
 				}
+				delete(byBlock, each.BlockID)
 			}
+			more = got.NextCursor != ""
+			query.Set("cursor", got.NextCursor)
 		}
 		if len(found) < pageSize {
+			after = ""
 			break
 		}
 	}
@@ -319,12 +330,27 @@ func tags() int32 {
 		Tag   string `json:"tag"`
 		Files int    `json:"files"`
 	}
-	answer := []counted{}
+	list := []counted{}
 	for tag, count := range counts {
-		answer = append(answer, counted{tag, count})
+		list = append(list, counted{tag, count})
 	}
-	sort.Slice(answer, func(a, b int) bool { return answer[a].Tag < answer[b].Tag })
-	return output(map[string]any{"tags": answer})
+	sort.Slice(list, func(a, b int) bool { return list[a].Tag < list[b].Tag })
+	answer := map[string]any{"tags": list}
+	if after != "" {
+		answer["nextCursor"] = after
+	}
+	return output(answer)
+}
+
+// heldTags reads a block's tags as json_group_array gives them: a JSON array,
+// which the app's data answers as its text.
+func heldTags(raw json.RawMessage) ([]string, bool) {
+	var names []string
+	if json.Unmarshal(raw, &names) == nil {
+		return names, true
+	}
+	var text string
+	return names, json.Unmarshal(raw, &text) == nil && json.Unmarshal([]byte(text), &names) == nil
 }
 
 // askable says Leafen's list can be asked for the block as it is: one that

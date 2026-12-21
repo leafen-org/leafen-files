@@ -58,9 +58,12 @@ person (`GET /api/leafen/v1/workspaces/{id}/documents`), a hundred at a time,
 newest first, narrowed by kind, page, words or the files of a tag, any of them
 together. A tag's files are asked for by their blocks and put in that order
 among all of them; a tag on more than 1,000 files is read along Leafen's list
-instead, keeping the tag's files as it goes. The app keeps tags alone, by the
-file's block, in its own data (`data/1.sql`) — never a file's or a page's
-name — so what it shows always comes from what the person can see now. The
+instead, keeping the tag's files as it goes. Each tag's count is of the files
+the person can see: a run of the worker asks for the tagged blocks a hundred
+at a time, up to a thousand, and the screen asks on from where it stopped
+until every one is counted. The app keeps tags alone, by the file's block, in
+its own data (`data/1.sql`) — never a file's or a page's name — so what it
+shows always comes from what the person can see now. The
 screen (`ui/app.js`) is the app's page and, in a page, its block; it shows a
 picture's 512-pixel copy through the SDK's `fileURL`, which Leafen reads as
 the person looking, the way they would download it. Its words are in

@@ -107,8 +107,38 @@ function why(error) {
   return error.message;
 }
 
+// The order the worker gives tags in: by their characters' code points, as it compares their UTF-8 bytes.
+function inOrder(a, b) {
+  const x = [...a], y = [...b];
+  for (let index = 0; index < x.length && index < y.length; index++) {
+    if (x[index] !== y[index]) return x[index].codePointAt(0) - y[index].codePointAt(0);
+  }
+  return x.length - y.length;
+}
+
+// counting numbers each reading of the tags: one a newer reading has begun after keeps its counts to itself.
+let counting = 0;
+
+/**
+ * The workspace's tags, with how many files the person sees each on. A run of the worker counts so many of the
+ * tagged files and says where it stopped; the next counts on from there, and the counts of every run, added up,
+ * are the tags'. The list changes only once they are all counted.
+ */
 async function readTags() {
-  try { tagList = (await run("tags", { workspace: view.workspace })).tags; } catch { tagList = []; }
+  const turn = ++counting;
+  const counts = new Map();
+  try {
+    let after = "";
+    do {
+      const answer = await run("tags", { workspace: view.workspace, cursor: after });
+      for (const each of answer.tags) counts.set(each.tag, (counts.get(each.tag) ?? 0) + each.files);
+      if (!answer.nextCursor || answer.nextCursor === after) break;
+      after = answer.nextCursor;
+    } while (turn === counting);
+  } catch {
+    counts.clear();
+  }
+  if (turn === counting) tagList = [...counts].map(([tag, files]) => ({ tag, files })).sort((a, b) => inOrder(a.tag, b.tag));
 }
 
 async function read(fresh) {
@@ -135,11 +165,15 @@ async function changeTag(file, tag, add) {
     if (add) kept.add(tag.trim().replace(/\s+/g, " ")); else kept.delete(tag);
     file.tags = [...kept].sort();
     adding = "";
-    await readTags();
   } catch (error) {
     problem = say("failed", { reason: why(error) });
+    draw();
+    return;
   }
   draw();
+  // The file shows its tags at once; the workspace's counts follow, however long counting them takes.
+  await readTags();
+  showTags();
 }
 
 function groups() {
@@ -260,6 +294,24 @@ function tile(file) {
     el("div", { className: "name", title: file.name }, own(file.name)), where(file), tagsOf(file));
 }
 
+/** The list a tag is chosen from, each with how many of the person's files it is on. */
+function tagChooser() {
+  return choosing({ className: "tag-choice", ariaLabel: say("tagName"), onchange: (event) => { view.tag = event.target.value; read(true); } }, view.tag,
+    el("option", { value: "", textContent: say("anyTag") }),
+    tagList.map((each) => el("option", { value: each.tag, textContent: `${each.tag} (${each.files})`, selected: view.tag === each.tag })));
+}
+
+/** The workspace's tags, which a box a tag is typed in suggests. */
+function knownTags() {
+  return el("datalist", { id: "known-tags" }, tagList.map((each) => el("option", { value: each.tag })));
+}
+
+/** The tags as now counted, in the chooser and the suggestions alone: the rest of the screen, a box being typed in too, stays as it is. */
+function showTags() {
+  app.querySelector(".tag-choice")?.replaceWith(tagChooser());
+  app.querySelector("#known-tags")?.replaceWith(knownTags());
+}
+
 function controls() {
   const kindButtons = kinds.map((kind) => el("button", { className: view.kind === kind ? "on" : "", textContent: say(kind || "all"),
     onclick: () => { view.kind = kind; read(true); } }));
@@ -267,9 +319,7 @@ function controls() {
     el("input", { type: "search", placeholder: say("search"), value: view.q, maxLength: searchMost,
       onkeydown: (event) => { if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) { view.q = event.target.value.trim(); read(true); } } }),
     kindButtons,
-    choosing({ ariaLabel: say("tagName"), onchange: (event) => { view.tag = event.target.value; read(true); } }, view.tag,
-      el("option", { value: "", textContent: say("anyTag") }),
-      tagList.map((each) => el("option", { value: each.tag, textContent: `${each.tag} (${each.files})`, selected: view.tag === each.tag }))),
+    tagChooser(),
     el("select", { ariaLabel: say("group"), onchange: (event) => { view.group = event.target.value; draw(); } },
       [["", say("none")], ["tag", say("byTag")], ["kind", say("byKind")], ["page", say("byPage")]].map(([value, text]) =>
         el("option", { value, textContent: text, selected: view.group === value }))),
@@ -297,14 +347,14 @@ function draw() {
   if (!blockMode && place.workspaces?.length > 1) {
     const chosen = place.workspaces.find((each) => each.id === view.workspace)?.name ?? "";
     body.push(el("div", { className: "bar" }, say("workspace"), choosing({ onchange: async (event) => {
-      view.workspace = event.target.value; await readTags(); read(true);
+      view.workspace = event.target.value; tagList = []; listAndCount();
     } }, chosen, place.workspaces.map((each) => el("option", { value: each.id, textContent: each.name, selected: each.id === view.workspace })))));
   }
   if (!blockMode || editing) body.push(controls());
   if (blockMode && place.editable) {
     body.push(editing ? settings() : el("button", { className: "plain", textContent: `⚙ ${say("settings")}`, onclick: () => { editing = true; draw(); } }));
   }
-  body.push(el("datalist", { id: "known-tags" }, tagList.map((each) => el("option", { value: each.tag }))));
+  body.push(knownTags());
   if (unallowed) body.push(el("p", { className: "note", textContent: blockMode ? say("unallowed") : say("unallowedHere") }));
   if (problem) body.push(el("p", { className: "error", textContent: problem }));
   // Refused or not let read, it has no files to say there are none of.
@@ -346,8 +396,17 @@ async function start() {
   } else {
     view.workspace = place.workspaces?.[0]?.id ?? "";
   }
-  await readTags();
+  listAndCount();
+}
+
+/**
+ * Lists the files and counts the tags beside them, the list asked for first: the files show as they come, and the
+ * tags once all are counted.
+ */
+async function listAndCount() {
   read(true);
+  await readTags();
+  showTags();
 }
 
 start();
