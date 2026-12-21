@@ -304,7 +304,7 @@ function draw() {
       body.push(view.look === "grid" ? el("div", { className: "grid" }, members.map(tile)) : el("div", { className: "files" }, members.map(row)));
     }
   }
-  if (cursor) body.push(el("button", { className: "more", textContent: say("more"), disabled: reading, onclick: () => read(false) }));
+  if (cursor) body.push(el("button", { className: "next-files", textContent: say("more"), disabled: reading, onclick: () => read(false) }));
   app.replaceChildren(...body);
   fit();
 }

@@ -50,7 +50,8 @@ select { field-sizing: content; max-width: min(100%, 238px); text-overflow: elli
 .tile .glyph { width: 100%; height: 120px; font-size: 16px; border-radius: 6px; }
 .glyph.shown { background: var(--hover); overflow: hidden; }
 .glyph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.more { margin: 12px 0; }
+/* The button that reads the next files, under the list; a name of its own, as a file's "+n" is a "more" too. */
+.next-files { margin: 12px 0; }
 .settings { border: 1px dashed var(--line); border-radius: 8px; padding: 8px; margin-bottom: 8px; }
 @media (max-width: 520px) {
   .file { grid-template-columns: 28px minmax(0, 1fr); }
